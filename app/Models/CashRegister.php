@@ -23,6 +23,8 @@ class CashRegister extends Model
     protected $casts = [
         'opened_at' => 'datetime',
         'closed_at' => 'datetime',
+        'initial_amount' => 'float',
+        'final_amount' => 'float',
     ];
 
     // ─── Relaciones ─────────────────────────────────────

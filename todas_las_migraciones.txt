@@ -1,0 +1,1161 @@
+#0001_01_01_000001_create_cache_table.php
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::create('cache', function (Blueprint $table) {
+            $table->string('key')->primary();
+            $table->mediumText('value');
+            $table->integer('expiration');
+        });
+
+        Schema::create('cache_locks', function (Blueprint $table) {
+            $table->string('key')->primary();
+            $table->string('owner');
+            $table->integer('expiration');
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('cache');
+        Schema::dropIfExists('cache_locks');
+    }
+};
+
+
+#0001_01_01_000002_create_jobs_table.php
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::create('jobs', function (Blueprint $table) {
+            $table->id();
+            $table->string('queue')->index();
+            $table->longText('payload');
+            $table->unsignedTinyInteger('attempts');
+            $table->unsignedInteger('reserved_at')->nullable();
+            $table->unsignedInteger('available_at');
+            $table->unsignedInteger('created_at');
+        });
+
+        Schema::create('job_batches', function (Blueprint $table) {
+            $table->string('id')->primary();
+            $table->string('name');
+            $table->integer('total_jobs');
+            $table->integer('pending_jobs');
+            $table->integer('failed_jobs');
+            $table->longText('failed_job_ids');
+            $table->mediumText('options')->nullable();
+            $table->integer('cancelled_at')->nullable();
+            $table->integer('created_at');
+            $table->integer('finished_at')->nullable();
+        });
+
+        Schema::create('failed_jobs', function (Blueprint $table) {
+            $table->id();
+            $table->string('uuid')->unique();
+            $table->text('connection');
+            $table->text('queue');
+            $table->longText('payload');
+            $table->longText('exception');
+            $table->timestamp('failed_at')->useCurrent();
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('jobs');
+        Schema::dropIfExists('job_batches');
+        Schema::dropIfExists('failed_jobs');
+    }
+};
+
+
+#2025_09_07_160039_create_companies_table.php
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::create('companies', function (Blueprint $table) {
+            $table->id();
+            $table->string('name');
+            $table->string('phone');
+            $table->string('email');
+            $table->string('address');
+            $table->integer('invoice_sequence')->default(1)->comment('correlativo inicial de facturas definido por el admin');
+            $table->timestamps();
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('companies');
+    }
+};
+
+
+#2025_09_07_160227_create_users_table.php
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::create('users', function (Blueprint $table) {
+            $table->id();
+            $table->string('name');
+            $table->string('email')->unique();
+            $table->string('password');
+            $table->enum('role', ['admin', 'cashier'])
+            ->default('cashier');
+            $table->foreignId('companies_id')
+            ->nullable()
+            ->constrained('companies')
+            ->cascadeOnUpdate()
+            ->nullOnDelete();
+            $table->timestamps();
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('users');
+    }
+};
+
+
+#2025_09_07_160400_create_customers_table.php
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::create('customers', function (Blueprint $table) {
+            $table->id();
+              $table->foreignId('companies_id')
+          ->constrained('companies')
+          ->cascadeOnUpdate()
+          ->cascadeOnDelete();
+            $table->string('id_card')->nullable(); // Cédula o identificación
+            $table->string('name');
+            $table->string('email')->nullable();
+            $table->string('address')->nullable(); // Dirección
+            $table->string('phone')->nullable();
+            $table->timestamps();
+            
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('customers');
+    }
+};
+
+
+#2025_09_07_160411_create_sellers_table.php
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::create('sellers', function (Blueprint $table) {
+            $table->id();
+            $table->string('name');
+            $table->string('ci', 12)->unique()->comment('Cedula unica del vendedor');       // Cédula única
+            $table->string('phone')->nullable()->comment('Teléfono del vendedor');          // Teléfono
+            $table->decimal('commission', 5, 2)->default(0)->comment('porcentaje de comisión');
+            $table->foreignId('companies_id')->constrained('companies')->cascadeOnUpdate()->restrictOnDelete();
+            //un enun por comision de venta o por comision de utilidad
+            $table->enum('commission_type', ['sale', 'utility'])->default('sale');
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('sellers');
+    }
+};
+
+
+#2025_09_07_160441_create_currencies_table.php
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::create('currencies', function (Blueprint $table) {
+        $table->id();
+        $table->foreignId('companies_id')
+            ->constrained('companies')
+            ->onDelete('cascade'); // Si eliminas la empresa, se eliminan sus monedas
+        $table->string('symbol', 5); // Ej: USD, VES, COP
+        $table->string('name', 50);  // Ej: Dólar, Bolívar, Peso Colombiano
+        $table->decimal('exchange_rate', 15, 6); // Tasa (cuánto vale 1 USD en esa moneda)
+        $table->boolean('is_base')->default(false); // Solo una moneda base por empresa
+        $table->enum('conversion_type', ['multiply', 'divide'])->default('multiply');
+        $table->timestamps();
+
+        $table->unique(['companies_id', 'symbol']); // Cada empresa no puede repetir el mismo símbolo
+    });
+
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('currencies');
+    }
+};
+
+
+#2025_09_07_201905_create_departments_table.php
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::create('departments', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('companies_id')
+                  ->constrained('companies')
+                  ->cascadeOnUpdate()
+                  ->cascadeOnDelete();
+            $table->string('code')->unique();
+            $table->string('description');
+            $table->enum('type', ['service', 'unit'])->default('unit'); 
+            // 'service' = no descuenta inventario
+            $table->timestamps();
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('departments');
+    }
+};
+
+
+#2025_09_07_210424_create_personal_access_tokens_table.php
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::create('personal_access_tokens', function (Blueprint $table) {
+            $table->id();
+            $table->morphs('tokenable');
+            $table->text('name');
+            $table->string('token', 64)->unique();
+            $table->text('abilities')->nullable();
+            $table->timestamp('last_used_at')->nullable();
+            $table->timestamp('expires_at')->nullable()->index();
+            $table->timestamps();
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('personal_access_tokens');
+    }
+};
+
+
+#2025_09_17_210244_add_profit_formula_to_companies_table.php
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration {
+    public function up(): void
+    {
+        Schema::table('companies', function (Blueprint $table) {
+            $table->enum('profit_formula', ['linear', 'financial'])
+                  ->default('linear')
+                  ->after('invoice_sequence');
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::table('companies', function (Blueprint $table) {
+            $table->dropColumn('profit_formula');
+        });
+    }
+};
+
+#2025_09_17_210620_create_products_table.php
+<?php
+// database/migrations/2025_09_17_000002_create_products_table.php
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration {
+    public function up(): void
+    {
+        Schema::create('products', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('companies_id')->constrained()->onDelete('restrict');
+            $table->foreignId('department_id')->constrained()->onDelete('restrict');
+            $table->string('code');
+            $table->unique(['companies_id', 'code']); // Unicidad por empresa
+            $table->string('name');
+            $table->string('reference')->nullable();
+            $table->text('description')->nullable();
+            $table->decimal('cost', 12, 2)->default(0);
+            $table->string('base_unit', 50)->default('unit');
+            $table->timestamps();
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('products');
+    }
+};
+
+
+#2025_09_17_231749_create_price_types_table.php
+<?php
+// database/migrations/2025_09_17_000003_create_price_types_table.php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration {
+    public function up(): void
+    {
+        Schema::create('price_types', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('companies_id')->constrained()->onDelete('cascade');
+            $table->string('name')->unique();
+            $table->string('slug')->unique();
+            $table->timestamps();
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('price_types');
+    }
+};
+
+#2025_09_17_232410_create_product_units_table.php
+<?php
+
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration {
+    public function up(): void
+    {
+        Schema::create('product_units', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('product_id')->constrained()->onDelete('cascade');
+            $table->string('unit_type', 50);
+            $table->decimal('conversion_factor', 12, 4)->default(1);
+            // Ejemplo: 1 caja = 12 unidades, 1 galón = 3.785 litros
+            $table->timestamps();
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('product_units');
+    }
+};
+
+#2025_09_17_232412_create_product_prices_table.php
+<?php
+// database/migrations/2025_09_17_000004_create_product_prices_table.php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration {
+    public function up(): void
+    {
+        Schema::create('product_prices', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('product_unit_id')->constrained()->onDelete('cascade');
+            $table->foreignId('price_type_id')->constrained()->onDelete('cascade');
+            $table->decimal('price_usd', 12, 2);
+            $table->decimal('profit_percentage', 8, 2);
+            $table->timestamps();
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('product_prices');
+    }
+};
+
+#2025_09_22_214136_add_rif_to_companies_table.php
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration {
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::table('companies', function (Blueprint $table) {
+            $table->string('rif')->nullable()->after('name')->unique();
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::table('companies', function (Blueprint $table) {
+            $table->dropColumn('rif');
+        });
+    }
+};
+
+#2025_09_30_214219_create_inventory_operations_table.php
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::create('inventory_operations', function (Blueprint $table) {
+            $table->id();
+            $table->enum('operation_type', ['cargo', 'descargo', 'ajuste']);
+            $table->unsignedBigInteger('operation_number'); // correlativo por tipo
+            $table->date('operation_date');
+            $table->string('note')->nullable();
+            $table->foreignId('user_id')->constrained()->onDelete('cascade'); // usuario que hace la operación
+            $table->string('responsible'); // persona responsable
+            $table->foreignId('company_id')->constrained()->onDelete('cascade'); // empresa
+            $table->timestamps();
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('inventory_operations');
+    }
+};
+
+
+#2025_09_30_214309_create_inventory_operation_details_table.php
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::create('inventory_operation_details', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('operation_id')->constrained('inventory_operations')->onDelete('cascade');
+            $table->foreignId('product_id')->constrained()->onDelete('cascade');
+            $table->integer('quantity'); // cantidad afectada
+            $table->timestamps();
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('inventory_operation_details');
+    }
+};
+
+
+#2025_09_30_214724_add_stock_to_products_table.php
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::table('products', function (Blueprint $table) {
+            $table->integer('stock')->default(0)->after('cost'); 
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::table('products', function (Blueprint $table) {
+            $table->dropColumn('stock');
+        });
+    }
+};
+
+
+#2025_10_21_224119_add_currency_id_to_products_table.php
+
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up()
+    {
+        Schema::table('products', function (Blueprint $table) {
+            $table->foreignId('currency_id')
+                ->nullable()
+                ->constrained('currencies')
+                ->onDelete('set null');
+        });
+    }
+
+    public function down()
+    {
+        Schema::table('products', function (Blueprint $table) {
+            $table->dropForeign(['currency_id']);
+            $table->dropColumn('currency_id');
+        });
+    }
+
+
+};
+
+
+#2025_10_23_230110_create_payment_methods_table.php
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::create('payment_methods', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('companies_id')
+                ->constrained('companies')
+                ->cascadeOnDelete(); // 🔗 Cada método pertenece a una empresa
+            $table->string('code');
+            $table->string('description');
+            $table->foreignId('currency_id')
+                ->constrained('currencies')
+                ->cascadeOnDelete();
+            $table->enum('status', ['activo', 'inactivo'])->default('activo');
+            $table->timestamps();
+
+            // 💡 Evitamos duplicados dentro de una misma empresa
+            $table->unique(['companies_id', 'code']);
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('payment_methods');
+    }
+};
+
+
+#2025_10_24_024021_add_setting_to_companies_table.php
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration {
+    public function up(): void
+    {
+        Schema::table('companies', function (Blueprint $table) {
+            $table->boolean('auto_code_products')->default(false)->after('address');
+            $table->boolean('auto_code_departments')->default(false)->after('auto_code_products');
+            $table->string('product_code_prefix')->nullable()->after('auto_code_departments');
+            $table->string('department_code_prefix')->nullable()->after('product_code_prefix');
+            $table->string('logo_path')->nullable()->after('department_code_prefix');
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::table('companies', function (Blueprint $table) {
+            $table->dropColumn([
+                'auto_code_products',
+                'auto_code_departments',
+                'product_code_prefix',
+                'department_code_prefix',
+                'logo_path',
+            ]);
+        });
+    }
+};
+
+
+#2025_11_08_192114_update_foreign_keys_inventory_details.php
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up()
+    {
+        Schema::table('inventory_operation_details', function (Blueprint $table) {
+            $table->dropForeign(['product_id']);
+            $table->foreign('product_id')
+                ->references('id')->on('products')
+                ->onDelete('restrict'); // o no action
+        });
+    }
+
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::table('inventory_operation_details', function (Blueprint $table) {
+            // Quitar la foreign key actual
+            $table->dropForeign(['product_id']);
+
+            // Restaurar la foreign key anterior (probablemente cascade)
+            $table->foreign('product_id')
+                ->references('id')->on('products')
+                ->onDelete('cascade');
+        });
+    }
+};
+
+
+#2025_11_08_205629_add_is_decimal_to_products_table.php
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        // Usamos Schema::table() para seleccionar la tabla existente 'products'
+        Schema::table('products', function (Blueprint $table) {
+            // Agregamos el nuevo campo 'is_decimal'
+            // El campo boolean (o booleano) solo puede ser TRUE (1) o FALSE (0).
+            // Lo definimos como false por defecto, asumiendo que la mayoría de productos
+            // se venden por unidades (enteros).
+            $table->boolean('is_decimal')->default(false)->after('base_unit');
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        // Usamos Schema::table() para seleccionar la tabla existente 'products'
+        Schema::table('products', function (Blueprint $table) {
+            // Revertir: Eliminar el campo si se hace un rollback
+            $table->dropColumn('is_decimal');
+        });
+    }
+};
+
+#2026_04_11_115000_create_invoices_table.php
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::create('invoices', function (Blueprint $table) {
+            $table->id();
+            $table->unsignedBigInteger('company_id');
+            $table->integer('invoice_number');
+            $table->string('type')->default('sale');
+
+            $table->foreign('company_id')->references('id')->on('companies')->onUpdate('cascade');
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('invoices');
+    }
+};
+
+
+#2026_04_11_115001_create_sales_table.php
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::create('sales', function (Blueprint $table) {
+            $table->id();
+            $table->unsignedBigInteger('user_id');
+            $table->unsignedBigInteger('client_id')->nullable();
+            $table->unsignedBigInteger('seller_id')->nullable();
+            $table->unsignedBigInteger('company_id');
+            $table->unsignedBigInteger('invoice_id');
+            $table->decimal('commission_percentage', 5, 2)->default(0);
+            $table->timestamps();
+
+            $table->foreign('user_id')->references('id')->on('users')->onUpdate('cascade');
+            $table->foreign('client_id')->references('id')->on('customers')->onUpdate('cascade');
+            $table->foreign('seller_id')->references('id')->on('sellers')->onUpdate('cascade');
+            $table->foreign('company_id')->references('id')->on('companies')->onUpdate('cascade');
+            $table->foreign('invoice_id')->references('id')->on('invoices')->onUpdate('cascade')->onDelete('cascade');
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('sales');
+    }
+};
+
+
+#2026_04_11_120001_create_cash_registers_table.php
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::create('cash_registers', function (Blueprint $table) {
+            $table->id();
+            $table->unsignedBigInteger('user_id');
+            $table->unsignedBigInteger('companies_id');
+            $table->enum('status', ['open', 'closed'])->default('open');
+            $table->timestamp('opened_at')->useCurrent();
+            $table->timestamp('closed_at')->nullable();
+            $table->text('notes')->nullable();
+            $table->timestamps();
+
+            $table->foreign('user_id')->references('id')->on('users')->onUpdate('cascade');
+            $table->foreign('companies_id')->references('id')->on('companies')->onUpdate('cascade');
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('cash_registers');
+    }
+};
+
+
+#2026_04_11_120002_create_cash_register_details_table.php
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::create('cash_register_details', function (Blueprint $table) {
+            $table->id();
+            $table->unsignedBigInteger('cash_register_id');
+            $table->unsignedBigInteger('payment_method_id');
+            $table->decimal('initial_amount', 12, 2)->default(0);
+            $table->decimal('final_amount', 12, 2)->nullable();
+            $table->timestamps();
+
+            $table->foreign('cash_register_id')->references('id')->on('cash_registers')->onDelete('cascade');
+            $table->foreign('payment_method_id')->references('id')->on('payment_methods')->onDelete('cascade');
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('cash_register_details');
+    }
+};
+
+
+#2026_04_11_120003_add_pos_fields_to_sales_table.php
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::table('sales', function (Blueprint $table) {
+            $table->unsignedBigInteger('cash_register_id')->nullable()->after('id');
+            $table->decimal('total', 12, 2)->default(0)->after('commission_percentage');
+            $table->enum('status', ['completed', 'voided'])->default('completed')->after('total');
+
+            $table->foreign('cash_register_id')->references('id')->on('cash_registers')->onUpdate('cascade');
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::table('sales', function (Blueprint $table) {
+            $table->dropForeign(['cash_register_id']);
+            $table->dropColumn(['cash_register_id', 'total', 'status']);
+        });
+    }
+};
+
+
+#2026_04_11_120004_create_sale_items_table.php
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::create('sale_items', function (Blueprint $table) {
+            $table->id();
+            $table->unsignedBigInteger('sale_id');
+            $table->unsignedBigInteger('product_id');
+            $table->decimal('quantity', 10, 2);
+            $table->decimal('unit_price', 12, 2);
+            $table->decimal('subtotal', 12, 2);
+            $table->timestamps();
+
+            $table->foreign('sale_id')->references('id')->on('sales')->onDelete('cascade');
+            $table->foreign('product_id')->references('id')->on('products')->onDelete('cascade');
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('sale_items');
+    }
+};
+
+
+#2026_04_11_120005_create_sale_payments_table.php
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::create('sale_payments', function (Blueprint $table) {
+            $table->id();
+            $table->unsignedBigInteger('sale_id');
+            $table->unsignedBigInteger('payment_method_id');
+            $table->decimal('amount', 12, 2);
+            $table->unsignedBigInteger('currency_id');
+            $table->decimal('amount_in_base', 12, 2)->comment('Monto convertido a moneda base');
+            $table->timestamps();
+
+            $table->foreign('sale_id')->references('id')->on('sales')->onDelete('cascade');
+            $table->foreign('payment_method_id')->references('id')->on('payment_methods')->onDelete('cascade');
+            $table->foreign('currency_id')->references('id')->on('currencies')->onDelete('cascade');
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('sale_payments');
+    }
+};
+
+
+#2026_04_12_115537_add_is_change_to_sale_payments_table.php
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::table('sale_payments', function (Blueprint $table) {
+            $table->boolean('is_change')->default(false)->after('amount_in_base')->comment('True si este registro representa dinero entregado de vuelto/cambio al cliente');
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::table('sale_payments', function (Blueprint $table) {
+            $table->dropColumn('is_change');
+        });
+    }
+};
+
+
+#2026_04_16_181140_create_price_histories_table.php
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::create('price_histories', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('product_price_id')->constrained('product_prices')->onDelete('cascade');
+            $table->foreignId('user_id')->nullable()->constrained('users')->onDelete('set null');
+            $table->decimal('old_price', 12, 2);
+            $table->decimal('new_price', 12, 2);
+            $table->decimal('old_profit_percentage', 8, 2)->nullable();
+            $table->decimal('new_profit_percentage', 8, 2)->nullable();
+            $table->string('change_reason')->nullable();
+            $table->timestamps();
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('price_histories');
+    }
+};
+
+
+#2026_04_23_212727_add_unit_id_to_inventory_operation_details_table.php
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration {
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::table('inventory_operation_details', function (Blueprint $table) {
+            // Puede ser nulo por si la operación es en la unidad base (que no tiene ID de presentación)
+            $table->foreignId('product_unit_id')->nullable()->constrained('product_units')->onDelete('set null');
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::table('inventory_operation_details', function (Blueprint $table) {
+            $table->dropForeign(['product_unit_id']);
+            $table->dropColumn('product_unit_id');
+        });
+    }
+};
+
+
+#2026_04_26_205700_add_product_unit_id_to_sale_items_table.php
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::table('sale_items', function (Blueprint $table) {
+            $table->unsignedBigInteger('product_unit_id')->nullable()->after('product_id');
+            $table->foreign('product_unit_id')->references('id')->on('product_units')->onDelete('set null');
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::table('sale_items', function (Blueprint $table) {
+            $table->dropForeign(['product_unit_id']);
+            $table->dropColumn('product_unit_id');
+        });
+    }
+};
+
+
+#2026_05_05_230000_add_dashboard_indexes.php
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration {
+    public function up(): void
+    {
+        // ── Índice 1: Ventas por estado y fecha ──────────────────────────────
+        Schema::table('sales', function (Blueprint $table) {
+            $table->index(['status', 'created_at'], 'sales_status_created_at_index');
+        });
+
+        // ── Índice 2: Sale items por producto ────────────────────────────────
+        Schema::table('sale_items', function (Blueprint $table) {
+            $table->index('product_id', 'sale_items_product_id_index');
+        });
+
+        // ── Índice 3: Productos por empresa y stock ──────────────────────────
+        Schema::table('products', function (Blueprint $table) {
+            $table->index(['companies_id', 'stock'], 'products_companies_id_stock_index');
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::table('sales', function (Blueprint $table) {
+            $table->dropIndex(['status', 'created_at']);
+        });
+
+        Schema::table('sale_items', function (Blueprint $table) {
+            $table->dropIndex(['product_id']);
+        });
+
+        Schema::table('products', function (Blueprint $table) {
+            $table->dropIndex(['companies_id', 'stock']);
+        });
+    }
+};
+
