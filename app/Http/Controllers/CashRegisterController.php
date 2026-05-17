@@ -164,8 +164,8 @@ class CashRegisterController extends Controller
 
         // Para cada caja, calcular totales de ventas
         $registers->getCollection()->transform(function ($register) {
-            $register->total_sales = $register->sales()->count();
-            $register->total_income = $register->sales()->sum('total');
+            $register->total_sales = (int) $register->sales()->count();
+            $register->total_income = (float) $register->sales()->sum('total');
             return $register;
         });
 
