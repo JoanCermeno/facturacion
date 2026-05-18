@@ -1,0 +1,27 @@
+meta {
+  name: loginUser
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseURL}}/api/auth/login
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{authtoken}}
+}
+
+body:json {
+  {
+    "email": "user@user.com",
+    "password": "password"
+  }
+  
+}
+
+settings {
+  encodeUrl: true
+}

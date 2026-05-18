@@ -1,0 +1,43 @@
+meta {
+  name: Store
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{base_url}}/api/products
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: 3|xVHzdiTknwwKgkqW69RjnLLYeewihvKxbIYuTQgs1ecadb62
+}
+
+body:json {
+  {
+      "name": "Maltas De litro y medio POLAR",
+      "description":  "malta de litro y medio polar",
+      "cost": "1",
+      "base_unit": "unit",
+      "currency_id": "1",
+      "department_id": "1"
+  }
+}
+
+script:post-response {
+  test("Successful POST request", function () {
+      expect(res.getStatus()).to.be.oneOf([200, 201]);
+  });
+  
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  This is a POST request, submitting data to an API via the request body. This request submits JSON data, and the data is reflected in the response.
+  
+  A successful POST request typically returns a `200 OK` or `201 Created` response code.
+}

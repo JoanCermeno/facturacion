@@ -1,0 +1,19 @@
+meta {
+  name: departament
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{base_url}}/api/departments
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: 20|0cUcGKek40x1csDv16y3wFQ3ntbWr3eG6XtZ2HBD93281d29
+}
+
+settings {
+  encodeUrl: true
+}

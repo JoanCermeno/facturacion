@@ -1,0 +1,23 @@
+meta {
+  name: Operaciones por responsable
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseURL}}/api/inventory-operations?search=Joan
+  body: text
+  auth: bearer
+}
+
+params:query {
+  search: Joan
+}
+
+auth:bearer {
+  token: 4|nu4do1lQwMZ7bovniRyePaBo7Ckp7NXZGaWSdamdd793b569
+}
+
+settings {
+  encodeUrl: true
+}

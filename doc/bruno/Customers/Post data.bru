@@ -1,0 +1,38 @@
+meta {
+  name: Post data
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{base_url}}/api/customers
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: 14|5LWqMF0pejox0G2q0ONV5RHppF8Zw3CgSgBEg4Hc9f527ab3
+}
+
+body:json {
+  {
+  	"name": "Pedro"
+  }
+}
+
+script:post-response {
+  test("Successful POST request", function () {
+      expect(res.getStatus()).to.be.oneOf([200, 201]);
+  });
+  
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  This is a POST request, submitting data to an API via the request body. This request submits JSON data, and the data is reflected in the response.
+  
+  A successful POST request typically returns a `200 OK` or `201 Created` response code.
+}

@@ -1,0 +1,19 @@
+meta {
+  name: table of conversion
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{base_url}}/api/currencies/conversions
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: 17|6UL9k7AU40sipyxeFYK2KIYYiHjB1LbeKe3b4TScaa8d3045
+}
+
+settings {
+  encodeUrl: true
+}

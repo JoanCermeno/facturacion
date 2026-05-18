@@ -1,0 +1,23 @@
+meta {
+  name: Operaciones cargo
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseURL}}/api/inventory-operations?operation_type=cargo
+  body: text
+  auth: bearer
+}
+
+params:query {
+  operation_type: cargo
+}
+
+auth:bearer {
+  token: {{authtoken}}
+}
+
+settings {
+  encodeUrl: true
+}

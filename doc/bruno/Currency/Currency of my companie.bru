@@ -1,0 +1,19 @@
+meta {
+  name: Currency of my companie
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{base_url}}/api/currencies
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: 5|Ej7cqE225nPyld2rj1dYF4N2iIw232X6yxRkXNZwb9842a4d
+}
+
+settings {
+  encodeUrl: true
+}

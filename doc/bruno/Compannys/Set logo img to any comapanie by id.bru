@@ -1,0 +1,23 @@
+meta {
+  name: Set logo img to any comapanie by id
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{base_url}}/api/companies/logo
+  body: multipartForm
+  auth: bearer
+}
+
+auth:bearer {
+  token: 10|qGATGMZMSvUKFJGqQ26hQx8eOMR2Oh3w1G40ga2z68e51ce4
+}
+
+body:multipart-form {
+  logo: @file(/C:/Users/joang/Pictures/IMG_20250628_192506_603.jpg)
+}
+
+settings {
+  encodeUrl: true
+}

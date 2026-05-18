@@ -1,0 +1,19 @@
+meta {
+  name: Operaciones
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseURL}}/api/inventory-operations
+  body: text
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{authtoken}}
+}
+
+settings {
+  encodeUrl: true
+}

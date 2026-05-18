@@ -1,0 +1,27 @@
+meta {
+  name: Obtener registros de cierre
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseURL}}/api/cash-registers
+  body: text
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{authtoken}}
+}
+
+body:text {
+  {
+    "email": "user@user.com",
+    "password": "password"
+  }
+  
+}
+
+settings {
+  encodeUrl: true
+}

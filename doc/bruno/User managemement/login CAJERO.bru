@@ -1,0 +1,27 @@
+meta {
+  name: login CAJERO
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseURL}}/api/auth/login
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{authtoken}}
+}
+
+body:json {
+  {
+    "email": "cajero@cajero.com",
+    "password": "password"
+  }
+  
+}
+
+settings {
+  encodeUrl: true
+}

@@ -1,0 +1,9 @@
+{
+  "version": "1",
+  "name": "Produc unit presentacion",
+  "type": "collection",
+  "ignore": [
+    "node_modules",
+    ".git"
+  ]
+}

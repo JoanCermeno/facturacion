@@ -1,0 +1,29 @@
+meta {
+  name: add_cashier
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{base_url}}/api/cashiers
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: 1|iSB8VAVFYZehdFRbOdsZQ7iepRq2BkcO61UMBkz86ec80803
+}
+
+body:json {
+  {
+      "name": "josefina",
+      "email": "josefinita@gmail.com",
+      "password": "12345678",
+      "phone": "041230303"
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

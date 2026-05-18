@@ -1,0 +1,32 @@
+meta {
+  name: borrarProductos
+  type: http
+  seq: 4
+}
+
+delete {
+  url: {{base_url}}/api/products/1
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: 7|G9q3QWzPRzMmohGk7ztIIKiJL5g4B2i15V0OtYY16e458448
+}
+
+script:post-response {
+  test("Successful DELETE request", function () {
+      expect(res.getStatus()).to.be.oneOf([200, 202, 204]);
+  });
+  
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  This is a DELETE request, and it is used to delete data that was previously created via a POST request. You typically identify the entity being updated by including an identifier in the URL (eg. `id=1`).
+  
+  A successful DELETE request typically returns a `200 OK`, `202 Accepted`, or `204 No Content` response code.
+}

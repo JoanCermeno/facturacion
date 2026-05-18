@@ -1,0 +1,23 @@
+meta {
+  name: Operaciones ajustes de inventario
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseURL}}/api/inventory-operations?operation_type=ajuste
+  body: text
+  auth: bearer
+}
+
+params:query {
+  operation_type: ajuste
+}
+
+auth:bearer {
+  token: 4|nu4do1lQwMZ7bovniRyePaBo7Ckp7NXZGaWSdamdd793b569
+}
+
+settings {
+  encodeUrl: true
+}

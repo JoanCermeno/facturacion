@@ -1,0 +1,25 @@
+meta {
+  name: operaciones por fechas
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{baseURL}}/api/inventory-operations?operation_type=ajuste&from=2025-09-01&to=2025-09-30
+  body: text
+  auth: bearer
+}
+
+params:query {
+  operation_type: ajuste
+  from: 2025-09-01
+  to: 2025-09-30
+}
+
+auth:bearer {
+  token: 4|nu4do1lQwMZ7bovniRyePaBo7Ckp7NXZGaWSdamdd793b569
+}
+
+settings {
+  encodeUrl: true
+}

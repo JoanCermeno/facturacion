@@ -1,0 +1,33 @@
+meta {
+  name: importProductos
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{base_url}}/api/products/import
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: 20|AVXEuqY3L02mUaDNyIm3XVuTZfVMYMEARjni9mdHcbbc3b01
+}
+
+body:json {
+  [
+    {
+      "name": "Producto A",
+      "code": "REF-001",
+      "cost": 500.50,
+      "base_unit": "unit",
+      "description": "...",
+      "reference": "..."
+    }
+  ]
+  
+}
+
+settings {
+  encodeUrl: true
+}

@@ -1,0 +1,26 @@
+meta {
+  name: Edit
+  type: http
+  seq: 2
+}
+
+put {
+  url: {{base_url}}/api/departments/3
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: 20|ZkDx6uQRKWt9Vq5psT2hxH4PKsPqlQB7RJtG0JgTbfede833
+}
+
+body:json {
+  {
+      "description": "Editado"    ,
+      "code": "012312"
+  }
+}
+
+settings {
+  encodeUrl: true
+}

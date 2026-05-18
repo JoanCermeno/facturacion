@@ -1,0 +1,30 @@
+meta {
+  name: registerUser
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseURL}}/api/auth/register
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: 1|20Lbskts3PYpW880fA6KKArYj0G859klqQ8jJ79xb5b28220
+}
+
+body:json {
+  {
+    "name": "Roxiry",
+    "email": "joan@gamil.com",
+    "password": "12345678",
+    "password_confirmation": "12345678"
+  
+  }
+  
+}
+
+settings {
+  encodeUrl: true
+}

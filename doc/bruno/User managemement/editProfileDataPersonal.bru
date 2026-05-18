@@ -1,0 +1,27 @@
+meta {
+  name: editProfileDataPersonal
+  type: http
+  seq: 4
+}
+
+put {
+  url: {{baseURL}}/api/profile/2
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: 9|rVlJLe8q73GkZIACXum2GGN1DPLk89k5NxcrxPtR8ccc5933
+}
+
+body:json {
+  {
+      "name": "Joan Cermeño",
+      "email": "joan@neuvo.com",
+      "role": "admin"
+  }
+}
+
+settings {
+  encodeUrl: true
+}

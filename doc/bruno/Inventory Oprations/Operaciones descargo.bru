@@ -1,0 +1,23 @@
+meta {
+  name: Operaciones descargo
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseURL}}/api/inventory-operations?operation_type=descargo
+  body: text
+  auth: bearer
+}
+
+params:query {
+  operation_type: descargo
+}
+
+auth:bearer {
+  token: 4|nu4do1lQwMZ7bovniRyePaBo7Ckp7NXZGaWSdamdd793b569
+}
+
+settings {
+  encodeUrl: true
+}

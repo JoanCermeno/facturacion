@@ -1,0 +1,27 @@
+meta {
+  name: edit
+  type: http
+  seq: 5
+}
+
+patch {
+  url: {{base_url}}/api/currencies/4
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: 1|lO2aRudMjGaQVF2bABx5hQNW3MAJJqumG0IOegBYf48bebe5
+}
+
+body:json {
+  {
+    
+      "is_base": true
+  
+  }
+}
+
+settings {
+  encodeUrl: true
+}

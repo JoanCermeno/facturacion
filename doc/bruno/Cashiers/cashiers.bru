@@ -1,0 +1,19 @@
+meta {
+  name: cashiers
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{base_url}}/api/cashiers
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: 4|nu4do1lQwMZ7bovniRyePaBo7Ckp7NXZGaWSdamdd793b569
+}
+
+settings {
+  encodeUrl: true
+}

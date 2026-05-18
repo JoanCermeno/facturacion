@@ -1,0 +1,27 @@
+meta {
+  name: del
+  type: http
+  seq: 4
+}
+
+delete {
+  url: {{base_url}}/api/currencies/3
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: 1|YLtItetLj5FRSkMn1SA9q73gwskVd6bJyayu4eU8f7de3294
+}
+
+body:json {
+  {
+      "name": "THETER",
+      "symbol": "USDT",
+      "exchange_rate":"2.5" 
+  }
+}
+
+settings {
+  encodeUrl: true
+}

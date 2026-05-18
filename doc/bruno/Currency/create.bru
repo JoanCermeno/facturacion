@@ -1,0 +1,27 @@
+meta {
+  name: create
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{base_url}}/api/currencies
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: 5|Ej7cqE225nPyld2rj1dYF4N2iIw232X6yxRkXNZwb9842a4d
+}
+
+body:json {
+  {
+      "name": "Pesos Colombianos",
+      "symbol": "COP",
+      "exchange_rate":"16.4323" 
+  }
+}
+
+settings {
+  encodeUrl: true
+}

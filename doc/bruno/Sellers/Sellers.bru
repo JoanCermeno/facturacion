@@ -1,0 +1,29 @@
+meta {
+  name: Sellers
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{base_url}}/api/sellers
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{authtoken}}
+}
+
+body:json {
+  {
+    "ci": "27939124",
+    "name": "Pedro Pérez",
+    "phone": "0414-1234567",
+    "commission": 7.5
+  }
+  
+}
+
+settings {
+  encodeUrl: true
+}

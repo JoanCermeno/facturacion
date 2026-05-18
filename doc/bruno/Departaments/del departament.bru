@@ -1,0 +1,26 @@
+meta {
+  name: del departament
+  type: http
+  seq: 4
+}
+
+delete {
+  url: {{base_url}}/api/departments/2
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: 1|dKMIikPIqpNYQEcxbska1txEtca7kvE1BiXO0PLWce799ecb
+}
+
+body:json {
+  {
+      "code":"alamcen 02",
+      "description": "mostrador"    
+  }
+}
+
+settings {
+  encodeUrl: true
+}

@@ -1,0 +1,19 @@
+meta {
+  name: mySellers
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{base_url}}/api/sellers
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{authtoken}}
+}
+
+settings {
+  encodeUrl: true
+}

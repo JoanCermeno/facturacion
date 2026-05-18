@@ -1,0 +1,23 @@
+meta {
+  name: viewProfile
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{baseURL}}/api/profile
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: 4|nu4do1lQwMZ7bovniRyePaBo7Ckp7NXZGaWSdamdd793b569
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Esta es la ruta para ver el perfil del usuario
+}

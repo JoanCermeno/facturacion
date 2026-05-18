@@ -1,0 +1,45 @@
+meta {
+  name: Update data
+  type: http
+  seq: 4
+}
+
+put {
+  url: {{base_url}}/api/products/1
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: 7|G9q3QWzPRzMmohGk7ztIIKiJL5g4B2i15V0OtYY16e458448
+}
+
+body:json {
+  {
+      "name": "Maltas De litro y medio POLAR",
+      "code" : "Test-14",
+      "description":  "malta de litro y medio polar",
+      "cost": "1",
+      "stock" : "5",
+      "base_unit": "unit",
+      "currency_id": "1",
+      "department_id": "1"
+  }
+}
+
+script:post-response {
+  test("Successful PUT request", function () {
+      expect(res.getStatus()).to.be.oneOf([200, 201, 204]);
+  });
+  
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  This is a PUT request and it is used to overwrite an existing piece of data. For instance, after you create an entity with a POST request, you may want to modify that later. You can do that using a PUT request. You typically identify the entity being updated by including an identifier in the URL (eg. `id=1`).
+  
+  A successful PUT request typically returns a `200 OK`, `201 Created`, or `204 No Content` response code.
+}
