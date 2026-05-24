@@ -35,7 +35,7 @@ class CashRegister extends Model
 
     public function company()
     {
-        return $this->belongsTo(Companies::class, 'companies_id');
+        return $this->belongsTo(Company::class, 'companies_id');
     }
 
     public function details()

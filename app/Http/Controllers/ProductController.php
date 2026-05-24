@@ -6,7 +6,7 @@ use App\Models\Product;
 use App\Models\ProductUnit;
 use App\Models\ProductPrice;
 use App\Models\PriceHistory;
-use App\Models\Companies;
+use App\Models\Company;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 

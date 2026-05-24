@@ -3,7 +3,7 @@
 namespace Database\Factories;
 
 use App\Models\Department;
-use App\Models\Companies;
+use App\Models\Company;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class DepartmentFactory extends Factory
@@ -13,7 +13,7 @@ class DepartmentFactory extends Factory
     public function definition()
     {
         return [
-            'companies_id' => Companies::factory(),
+            'companies_id' => Company::factory(),
             'code' => strtoupper($this->faker->unique()->lexify('DEP???')),
             'description' => $this->faker->word(),
             'type' => $this->faker->randomElement(['unit', 'service']),

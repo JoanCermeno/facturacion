@@ -1,7 +1,7 @@
 <?php
 
 use App\Models\User;
-use App\Models\Companies;
+use App\Models\Company;
 use App\Models\Department;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 
@@ -9,7 +9,7 @@ uses(RefreshDatabase::class);
 
 // 📘 Listar departamentos
 test('un admin puede listar los departamentos de su empresa', function () {
-    $company = Companies::factory()->create();
+    $company = Company::factory()->create();
 
     $admin = User::factory()->create([
         'role' => 'admin',
@@ -36,7 +36,7 @@ test('un admin puede listar los departamentos de su empresa', function () {
 
 // 📗 Crear un nuevo departamento
 test('un admin puede crear un departamento', function () {
-    $company = Companies::factory()->create();
+    $company = Company::factory()->create();
 
     $admin = User::factory()->create([
         'role' => 'admin',
@@ -70,7 +70,7 @@ test('un admin puede crear un departamento', function () {
 
 // 📙 Actualizar un departamento
 test('un admin puede actualizar un departamento', function () {
-    $company = Companies::factory()->create();
+    $company = Company::factory()->create();
 
     $admin = User::factory()->create([
         'role' => 'admin',
@@ -101,7 +101,7 @@ test('un admin puede actualizar un departamento', function () {
 
 // 📕 Eliminar un departamento
 test('un admin puede eliminar un departamento', function () {
-    $company = Companies::factory()->create();
+    $company = Company::factory()->create();
 
     $admin = User::factory()->create([
         'role' => 'admin',

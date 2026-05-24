@@ -8,7 +8,7 @@ use Illuminate\Database\Seeder;
 use Database\Seeders\CurrencySeeder;
 use Database\Seeders\PriceTypesSeeder;
 //seeder para la empresa
-use Database\Seeders\CompaniesSeeder;
+use Database\Seeders\CompanySeeder;
 use Database\Seeders\ProductsSeeder;
 //seeder para los métodos de pago
 use Database\Seeders\PaymentMethodSeeder;
@@ -23,7 +23,7 @@ class DatabaseSeeder extends Seeder
     {
 
         // companias seeder
-        $this->call(CompaniesSeeder::class);
+        $this->call(CompanySeeder::class);
 
         User::factory()->create([
             'name' => 'Usuario de ejemplo',

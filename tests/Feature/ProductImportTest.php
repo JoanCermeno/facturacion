@@ -1,6 +1,6 @@
 <?php
 
-use App\Models\Companies;
+use App\Models\Company;
 use App\Models\Currency;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -10,7 +10,7 @@ uses(RefreshDatabase::class);
 describe('Product Import', function () {
     it('can import products in bulk', function () {
         // Crear empresa
-        $company = Companies::factory()->create();
+        $company = Company::factory()->create();
 
         // Crear moneda base para la empresa
         Currency::factory()->create([

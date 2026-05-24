@@ -6,7 +6,7 @@ use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 
-class CompaniesSeeder extends Seeder
+class CompanySeeder extends Seeder
 {
     /**
      * companies table seeder

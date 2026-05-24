@@ -1,14 +1,14 @@
 <?php
 
 use App\Models\User;
-use App\Models\Companies;
+use App\Models\Company;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 
 uses(RefreshDatabase::class);
 
 test('un admin puede crear un seller', function () {
-    // Crear empresa (modelo Companies)
-    $company = Companies::factory()->create();
+    // Crear empresa (modelo Company)
+    $company = Company::factory()->create();
 
     // Crear usuario admin y asociarlo a la empresa
     $admin = User::factory()->create([

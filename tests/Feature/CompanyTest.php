@@ -1,13 +1,13 @@
 <?php
 
 use App\Models\User;
-use App\Models\Companies;
+use App\Models\Company;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 
 uses(RefreshDatabase::class);
 
 test('un admin puede ver su propia compania', function () {
-    $company = Companies::factory()->create([
+    $company = Company::factory()->create([
         'name' => 'Mi Empresa',
     ]);
 
@@ -23,7 +23,7 @@ test('un admin puede ver su propia compania', function () {
 });
 
 test('un admin puede actualizar su propia compania', function () {
-    $company = Companies::factory()->create([
+    $company = Company::factory()->create([
         'name' => 'Viejo Nombre',
     ]);
 

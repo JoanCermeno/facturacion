@@ -3,7 +3,7 @@
 use App\Models\User;
 use App\Models\Product;
 use App\Models\ProductUnit;
-use App\Models\Companies;
+use App\Models\Company;
 use App\Models\Department;
 use App\Models\Currency;
 use App\Models\PriceType;
@@ -14,7 +14,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 uses(RefreshDatabase::class);
 
 beforeEach(function () {
-    $this->company = Companies::factory()->create();
+    $this->company = Company::factory()->create();
     $this->user = User::factory()->create(['companies_id' => $this->company->id]);
     $this->department = Department::factory()->create(['companies_id' => $this->company->id]);
     $this->currency = Currency::factory()->create();

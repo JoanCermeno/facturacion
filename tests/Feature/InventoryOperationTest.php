@@ -1,7 +1,7 @@
 <?php
 
 use App\Models\User;
-use App\Models\Companies;
+use App\Models\Company;
 use App\Models\Product;
 use App\Models\InventoryOperation;
 use App\Models\InventoryOperationDetail;
@@ -11,7 +11,7 @@ uses(RefreshDatabase::class);
 
 test('un usuario puede crear una operación de inventario con items', function () {
     // Crear compañía
-    $company = Companies::factory()->create();
+    $company = Company::factory()->create();
 
     // Crear usuario autenticado
     $user = User::factory()->create([

@@ -4,7 +4,7 @@ namespace Tests\Feature;
 
 use Tests\TestCase;
 use App\Models\User;
-use App\Models\Companies;
+use App\Models\Company;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 
 class CashierTest extends TestCase
@@ -14,7 +14,7 @@ class CashierTest extends TestCase
     /** @test */
     public function un_admin_puede_crear_un_cajero()
     {
-        $company = Companies::factory()->create();
+        $company = Company::factory()->create();
         $admin = User::factory()->create([
             'role' => 'admin',
             'companies_id' => $company->id,
@@ -42,7 +42,7 @@ class CashierTest extends TestCase
     /** @test */
     public function un_usuario_no_admin_no_puede_crear_cajeros()
     {
-        $company = Companies::factory()->create();
+        $company = Company::factory()->create();
         $user = User::factory()->create([
             'role' => 'cashier',
             'companies_id' => $company->id,
@@ -85,7 +85,7 @@ class CashierTest extends TestCase
     /** @test */
     public function un_admin_puede_listar_los_cajeros_de_su_empresa()
     {
-        $company = Companies::factory()->create();
+        $company = Company::factory()->create();
         $admin = User::factory()->create([
             'role' => 'admin',
             'companies_id' => $company->id,

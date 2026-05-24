@@ -2,7 +2,7 @@
 
 namespace Database\Seeders;
 
-use App\Models\Companies;
+use App\Models\Company;
 use App\Models\Currency;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
@@ -10,7 +10,7 @@ class CurrencySeeder extends Seeder
 {
     public function run(): void
     {
-        $company = Companies::first() ?? Companies::factory()->create();
+        $company = Company::first() ?? Company::factory()->create();
 
         Currency::insert([
             [

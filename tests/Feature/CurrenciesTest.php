@@ -1,20 +1,20 @@
 <?php
 
 use App\Models\User;
-use App\Models\Companies;
+use App\Models\Company;
 use App\Models\Currency;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 
 uses(RefreshDatabase::class);
 
 test('un admin puede listar las monedas de su empresa', function () {
-    $Companies = Companies::factory()->create();
-    $admin = User::factory()->create(['companies_id' => $Companies->id]);
+    $company = Company::factory()->create();
+    $admin = User::factory()->create(['companies_id' => $company->id]);
     $this->actingAs($admin);
 
     // Reemplazado Currency::factory()->create()
     Currency::create([
-        'companies_id' => $Companies->id,
+        'companies_id' => $company->id,
         'name' => 'Dólar',
         'symbol' => 'USD',
         'exchange_rate' => 1,
@@ -36,8 +36,8 @@ test('un admin puede listar las monedas de su empresa', function () {
 });
 
 test('un admin puede crear una moneda', function () {
-    $Companies = Companies::factory()->create();
-    $admin = User::factory()->create(['companies_id' => $Companies->id]);
+    $company = Company::factory()->create();
+    $admin = User::factory()->create(['companies_id' => $company->id]);
     $this->actingAs($admin);
 
     $response = $this->postJson('/api/currencies', [
@@ -45,7 +45,7 @@ test('un admin puede crear una moneda', function () {
         'symbol' => 'VES',
         'exchange_rate' => 36.5,
         'is_base' => false,
-        'companies_id' => $Companies->id,
+        'companies_id' => $company->id,
         'conversion_type' => 'multiply',
     ]);
 
@@ -57,19 +57,19 @@ test('un admin puede crear una moneda', function () {
                 'symbol' => 'VES',
                 'exchange_rate' => 36.5,
                 'is_base' => false,
-                'companies_id' => $Companies->id,
+                'companies_id' => $company->id,
             ],
         ]);
 });
 
 test('un admin puede actualizar una moneda', function () {
-    $Companies = Companies::factory()->create();
-    $admin = User::factory()->create(['companies_id' => $Companies->id]);
+    $company = Company::factory()->create();
+    $admin = User::factory()->create(['companies_id' => $company->id]);
     $this->actingAs($admin);
 
     // Reemplazado Currency::factory()->create()
     $currency = Currency::create([
-        'companies_id' => $Companies->id,
+        'companies_id' => $company->id,
         'name' => 'Peso Colombiano',
         'symbol' => 'COP',
         'exchange_rate' => 4000,
@@ -82,7 +82,7 @@ test('un admin puede actualizar una moneda', function () {
         'symbol' => 'COP',
         'exchange_rate' => 4200,
         'is_base' => false,
-        'companies_id' => $Companies->id,
+        'companies_id' => $company->id,
         'conversion_type' => 'multiply',
     ]);
 
@@ -95,19 +95,19 @@ test('un admin puede actualizar una moneda', function () {
                 'symbol' => 'COP',
                 'exchange_rate' => 4200,
                 'is_base' => false,
-                'companies_id' => $Companies->id,
+                'companies_id' => $company->id,
             ],
         ]);
 });
 
 test('un admin puede eliminar una moneda', function () {
-    $Companies = Companies::factory()->create();
-    $admin = User::factory()->create(['companies_id' => $Companies->id]);
+    $company = Company::factory()->create();
+    $admin = User::factory()->create(['companies_id' => $company->id]);
     $this->actingAs($admin);
 
     // Reemplazado Currency::factory()->create()
     $currency = Currency::create([
-        'companies_id' => $Companies->id,
+        'companies_id' => $company->id,
         'name' => 'Moneda Temporal',
         'symbol' => 'TMP',
         'exchange_rate' => 10,

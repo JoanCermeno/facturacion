@@ -10,7 +10,7 @@ use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use \App\Models\Companies;
+use \App\Models\Company;
 
 
 /**
@@ -27,7 +27,7 @@ use \App\Models\Companies;
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
  * 
- * @property Companies $company
+ * @property Company $company
  * @property Department|null $department
  *
  * @package App\Models
@@ -63,7 +63,7 @@ class Product extends Model
 	protected static function booted()
 	{
 		static::creating(function ($product) {
-			$company = \App\Models\Companies::find($product->companies_id);
+			$company = \App\Models\Company::find($product->companies_id);
 
 
 			if ($company && $company->auto_code_products && empty($product->code)) {
@@ -76,7 +76,7 @@ class Product extends Model
 
 	public function company()
 	{
-		return $this->belongsTo(Companies::class);
+		return $this->belongsTo(Company::class);
 	}
 
 	public function department()

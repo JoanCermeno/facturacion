@@ -9,7 +9,7 @@ abstract class TestCase extends BaseTestCase
     /** @var \App\Models\User */
     public $user;
     
-    /** @var \App\Models\Companies */
+    /** @var \App\Models\Company */
     public $company;
     
     /** @var \App\Models\Department */

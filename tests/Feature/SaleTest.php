@@ -1,7 +1,7 @@
 <?php
 
 use App\Models\User;
-use App\Models\Companies;
+use App\Models\Company;
 use App\Models\Product;
 use App\Models\Currency;
 use App\Models\PaymentMethod;
@@ -12,7 +12,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 uses(RefreshDatabase::class);
 
 test('un cajero puede crear una venta que afecta el inventario', function () {
-    $company = Companies::factory()->create([
+    $company = Company::factory()->create([
         'invoice_sequence' => 100, // Se espera que la primera factura sea 100
         'auto_code_products' => true,
     ]);
@@ -93,7 +93,7 @@ test('un cajero puede crear una venta que afecta el inventario', function () {
 });
 
 test('Listar ventas funciona con estructura de transformacion', function () {
-    $company = Companies::factory()->create();
+    $company = Company::factory()->create();
     $user = User::factory()->create(['companies_id' => $company->id]);
     
     $this->actingAs($user)

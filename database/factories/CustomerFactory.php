@@ -3,7 +3,7 @@
 namespace Database\Factories;
 
 use App\Models\Customer;
-use App\Models\Companies;
+use App\Models\Company;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class CustomerFactory extends Factory
@@ -13,7 +13,7 @@ class CustomerFactory extends Factory
     public function definition(): array
     {
         return [
-            'companies_id' => Companies::factory(),
+            'companies_id' => Company::factory(),
             'name' => $this->faker->name(),
             'id_card' => $this->faker->numerify('V########'),
             'phone' => $this->faker->phoneNumber(),

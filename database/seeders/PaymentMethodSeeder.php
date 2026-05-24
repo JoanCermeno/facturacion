@@ -5,12 +5,12 @@ namespace Database\Seeders;
 use App\Models\PaymentMethod;
 use App\Models\Currency;
 use Illuminate\Database\Seeder;
-use App\Models\Companies;
+use App\Models\Company;
 class PaymentMethodSeeder extends Seeder
 {
     public function run(): void
     {
-        $company = Companies::first();
+        $company = Company::first();
 
         $usd = Currency::where('name', 'Dólar Americano')->first();
         $vef = Currency::where('name', 'Bolívar Venezolano')->first();

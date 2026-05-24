@@ -4,14 +4,14 @@ namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
 use App\Models\Customer;
-use App\Models\Companies;
+use App\Models\Company;
 
 class CustomerSeeder extends Seeder
 {
     public function run(): void
     {
         // Crear un cliente por defecto por cada empresa
-        $companies = Companies::all();
+        $companies = Company::all();
 
         foreach ($companies as $company) {
             Customer::firstOrCreate([

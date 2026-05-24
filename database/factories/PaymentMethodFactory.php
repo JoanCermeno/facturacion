@@ -3,7 +3,7 @@
 namespace Database\Factories;
 
 use App\Models\Currency;
-use App\Models\Companies;
+use App\Models\Company;
 use App\Models\PaymentMethod;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
@@ -14,7 +14,7 @@ class PaymentMethodFactory extends Factory
     public function definition(): array
     {
         return [
-            'companies_id' => Companies::factory(),
+            'companies_id' => Company::factory(),
             'code' => strtoupper($this->faker->unique()->lexify('PAY????')),
             'description' => ucfirst($this->faker->words(2, true)),
             'currency_id' => Currency::factory(),

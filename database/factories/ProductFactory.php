@@ -3,7 +3,7 @@
 namespace Database\Factories;
 
 use App\Models\Product;
-use App\Models\Companies;
+use App\Models\Company;
 use App\Models\Department;
 
 use Illuminate\Database\Eloquent\Factories\Factory;
@@ -15,7 +15,7 @@ class ProductFactory extends Factory
     public function definition(): array
     {
         return [
-            'companies_id' => Companies::factory(),
+            'companies_id' => Company::factory(),
             'department_id' => Department::factory(),
             'code' => strtoupper($this->faker->unique()->lexify('DEP???')),
             'name' => $this->faker->word(),

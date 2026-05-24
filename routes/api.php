@@ -4,7 +4,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ProfileController;
-use App\Http\Controllers\CompaniesController;
+use App\Http\Controllers\CompanyController;
 use App\Http\Controllers\SellerController;
 use App\Http\Controllers\CashierController;
 use App\Http\Controllers\DepartmentController;
@@ -52,10 +52,10 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::put('/profile/password', [ProfileController::class, 'updatePassword']);
 
     // Rutas para la gestión de la compañía del usuario (admin, o duenio de la empresa)
-    Route::apiResource('companies', CompaniesController::class)->only(['show', 'update']);
-    Route::get('/my-company', [CompaniesController::class, 'myCompany']);
-    Route::put('/my-company', [CompaniesController::class, 'updateMyCompany']);
-    Route::post('/companies/logo', [CompaniesController::class, 'uploadLogo']);
+    Route::apiResource('companies', CompanyController::class)->only(['show', 'update']);
+    Route::get('/my-company', [CompanyController::class, 'myCompany']);
+    Route::put('/my-company', [CompanyController::class, 'updateMyCompany']);
+    Route::post('/companies/logo', [CompanyController::class, 'uploadLogo']);
 
 
     Route::get('/sellers', [SellerController::class, 'index']);   // Listar vendedores

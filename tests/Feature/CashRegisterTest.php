@@ -1,7 +1,7 @@
 <?php
 
 use App\Models\User;
-use App\Models\Companies;
+use App\Models\Company;
 use App\Models\PaymentMethod;
 use App\Models\CashRegister;
 use App\Models\Currency;
@@ -10,7 +10,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 uses(RefreshDatabase::class);
 
 test('un usuario puede abrir una caja con multiples metodos de pago', function () {
-    $company = Companies::factory()->create();
+    $company = Company::factory()->create();
     
     // El usuario debe estar vinculado a la empresa
     $user = User::factory()->create([
@@ -50,7 +50,7 @@ test('un usuario puede abrir una caja con multiples metodos de pago', function (
 });
 
 test('un usuario no puede abrir dos cajas al mismo tiempo', function () {
-    $company = Companies::factory()->create();
+    $company = Company::factory()->create();
     
     $user = User::factory()->create([
         'companies_id' => $company->id,
@@ -81,7 +81,7 @@ test('un usuario no puede abrir dos cajas al mismo tiempo', function () {
 });
 
 test('un usuario puede cerrar su caja abierta', function () {
-    $company = Companies::factory()->create();
+    $company = Company::factory()->create();
     
     $user = User::factory()->create([
         'companies_id' => $company->id,
@@ -128,7 +128,7 @@ test('un usuario puede cerrar su caja abierta', function () {
 });
 
 test('Listar la caja activa actual (current)', function () {
-    $company = Companies::factory()->create();
+    $company = Company::factory()->create();
     $user = User::factory()->create(['companies_id' => $company->id]);
     
     $register = CashRegister::create([

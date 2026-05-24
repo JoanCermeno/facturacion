@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Department;
 use Illuminate\Http\Request;
-use App\Models\Companies;
+use App\Models\Company;
 
 class DepartmentController extends Controller
 {
@@ -31,7 +31,7 @@ class DepartmentController extends Controller
             return response()->json(['message' => 'Debes tener una empresa registrada.'], 403);
         }
 
-        $company = Companies::find($user->companies_id);
+        $company = Company::find($user->companies_id);
 
         // ✅ Reglas base
         $rules = [
@@ -82,7 +82,7 @@ class DepartmentController extends Controller
     public function update(Request $request, $id)
     {
         $user = $request->user();
-        $company = Companies::find($user->companies_id);
+        $company = Company::find($user->companies_id);
 
         // Verificar que el departamento exista y pertenezca a la compañía
         $department = Department::where('companies_id', $user->companies_id)->findOrFail($id);

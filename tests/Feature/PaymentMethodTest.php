@@ -1,7 +1,7 @@
 <?php
 
 use App\Models\User;
-use App\Models\Companies;
+use App\Models\Company;
 use App\Models\Currency;
 use App\Models\PaymentMethod;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -9,7 +9,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 uses(RefreshDatabase::class);
 
 test('un admin puede listar los métodos de pago de su empresa', function () {
-    $company = Companies::factory()->create();
+    $company = Company::factory()->create();
 
     $admin = User::factory()->create([
         'role' => 'admin',
@@ -47,7 +47,7 @@ test('un admin puede listar los métodos de pago de su empresa', function () {
 });
 
 test('un admin puede crear un metodo de pago', function () {
-    $company = Companies::factory()->create();
+    $company = Company::factory()->create();
 
     $admin = User::factory()->create([
         'role' => 'admin',
@@ -105,7 +105,7 @@ test('un admin puede crear un metodo de pago', function () {
 });
 
 test('un admin puede actualizar un método de pago', function () {
-    $company = Companies::factory()->create();
+    $company = Company::factory()->create();
     $admin = User::factory()->create([
         'role' => 'admin',
         'companies_id' => $company->id,
@@ -140,7 +140,7 @@ test('un admin puede actualizar un método de pago', function () {
 });
 
 test('un admin puede eliminar un método de pago', function () {
-    $company = Companies::factory()->create();
+    $company = Company::factory()->create();
     $admin = User::factory()->create([
         'role' => 'admin',
         'companies_id' => $company->id,

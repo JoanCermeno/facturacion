@@ -6,11 +6,23 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use App\Models\Seller;
 
-class Companies extends Model
+class Company extends Model
 {
     use HasFactory;
-
+    
     protected $table = 'companies';
+    
+    protected $attributes = [
+        'phone' => '0000-000-0000',
+        'email' => 'ejemplo@empresa.com',
+        'address' => 'Sin dirección registrada',
+        'status' => 'trial',
+        'valid_until' => null,
+    ];
+
+    protected $casts = [
+        'valid_until' => 'date',
+    ];
 
     protected $fillable = [
         'name',
@@ -24,7 +36,8 @@ class Companies extends Model
         'product_code_prefix',
         'department_code_prefix',
         'logo_path',
-        'profit_formula'
+        'profit_formula',
+        'valid_until'   
     ];
 
     /**

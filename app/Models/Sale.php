@@ -69,7 +69,7 @@ class Sale extends Model
 
 	public function company()
 	{
-		return $this->belongsTo(Companies::class, 'company_id');
+		return $this->belongsTo(Company::class, 'company_id');
 	}
 
 	public function invoice()

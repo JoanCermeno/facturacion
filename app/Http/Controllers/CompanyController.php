@@ -2,11 +2,11 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Companies;
+use App\Models\Company;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 
-class CompaniesController extends Controller
+class CompanyController extends Controller
 {
     /**
      * Display the authenticated user's company.
@@ -24,7 +24,7 @@ class CompaniesController extends Controller
             return response()->json(['message' => 'No tienes una compañía asociada.'], 404);
         }
 
-        $company = Companies::find($user->companies_id)->load('users', 'sellers');
+        $company = Company::find($user->companies_id)->load('users', 'sellers');
 
         return response()->json($company);
     }
@@ -54,7 +54,7 @@ class CompaniesController extends Controller
 
         ]);
 
-        $company = Companies::updateOrCreate(
+        $company = Company::updateOrCreate(
             ['id' => $user->companies_id],
             $request->only(['name', 'address', 'phone', 'email', 'rif', 'invoice_sequence' , 'profit_formula', 'auto_code_products', 'auto_code_departments', 'product_code_prefix', 'department_code_prefix' , 'logo_path'])
         );
@@ -71,7 +71,7 @@ class CompaniesController extends Controller
     }
 
 
-    public function show(Companies $company)
+    public function show(Company $company)
     {
         return response()->json($company->load('users', 'sellers'));
     }
@@ -92,7 +92,7 @@ class CompaniesController extends Controller
             'address'          => 'nullable|string|max:255', // Nueva columna 'address'
             'phone'            => 'nullable|string|max:255',
             'rif'              => 'nullable|string|max:255',
-            'email'            => ['nullable', 'email', Rule::unique('companys')->ignore($user->companies_id)],
+            'email'            => ['nullable', 'email', Rule::unique('companies')->ignore($user->companies_id)],
             'invoice_sequence' => 'nullable|integer|min:1',
             'profit_formula' => 'nullable|string|max:255',
             'auto_code_products' => 'nullable|boolean',
@@ -101,7 +101,7 @@ class CompaniesController extends Controller
             'department_code_prefix' => 'nullable|string|max:255',
         ]);
 
-        $company = Companies::updateOrCreate(
+        $company = Company::updateOrCreate(
             ['id' => $user->companies_id],
             $request->only(['name', 'address', 'phone', 'email', 'invoice_sequence', 'profit_formula', 'auto_code_products', 'auto_code_departments', 'product_code_prefix', 'department_code_prefix'])
         );
@@ -128,7 +128,7 @@ class CompaniesController extends Controller
 
         $user = $request->user();
         $companyId = $user->companies_id;
-        $company = Companies::find($companyId);
+        $company = Company::find($companyId);
 
         // 🚨 CORRECCIÓN 1: Usar storePublicly para indicar el disk 'public' 🚨
         // Esto guardará el archivo en storage/app/public/logos

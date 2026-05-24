@@ -1,6 +1,6 @@
 <?php
 
-use App\Models\Companies;
+use App\Models\Company;
 use App\Models\Department;
 use App\Models\User;
 use App\Models\Product;
@@ -12,7 +12,7 @@ uses(RefreshDatabase::class);
 
 beforeEach(function () {
     // Configuramos el entorno base para todos los tests
-    $this->company = Companies::factory()->create();
+    $this->company = Company::factory()->create();
     $this->currency = Currency::factory()->create();
 
     // 🚀 LA CORRECCIÓN: Creamos los Tipos de Precio para la empresa

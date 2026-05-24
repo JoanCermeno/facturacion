@@ -22,7 +22,7 @@ class Department extends Model
     protected static function booted()
     {
         static::creating(function ($department) {
-            $company = \App\Models\Companies::find($department->companies_id);
+            $company = \App\Models\Company::find($department->companies_id);
 
             if ($company && $company->auto_code_departments && empty($department->code)) {
                 $prefix = $company->department_code_prefix ?? 'DPT-';
