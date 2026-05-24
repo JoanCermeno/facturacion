@@ -2,14 +2,18 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory; // <-- agrega esta línea
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
 
-class User extends Authenticatable
+// para que el panel del filamen funcione y me de acceso.
+use Filament\Models\Contracts\FilamentUser;
+use Filament\Panel;
+
+class User extends Authenticatable implements FilamentUser
 {
-    use HasApiTokens, Notifiable, HasFactory; // <-- agrega HasFactory aquí
+    use HasApiTokens, Notifiable, HasFactory;
 
     protected $table = 'users';
 
@@ -34,6 +38,13 @@ class User extends Authenticatable
         return $this->belongsTo(Company::class, 'companies_id');
     }
 
+    // AGREGA ESTA FUNCIÓN COMPLETA AL FINAL DE TU MODELO
+    public function canAccessPanel(Panel $panel): bool
+    {
+        // Por ahora, dejemos que todos los que tengan cuenta entren.
+        // Más adelante puedes poner: return $this->isAdmin();
+        return true; 
+    }
 
     // Helpers para checkear rol
     public function isAdmin(): bool
