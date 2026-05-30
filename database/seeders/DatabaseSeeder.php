@@ -31,6 +31,7 @@ class DatabaseSeeder extends Seeder
             'password' => Hash::make('password'),
             'role' => 'admin',
             'companies_id' => 1,
+            'is_superadmin' => 1,
         ]);
 
         // Monedas de la empresa seeder
