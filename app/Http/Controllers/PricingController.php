@@ -27,6 +27,10 @@ class PricingController extends Controller
             });
         }
 
+        if ($request->has('product_id')) {
+            $query->where('id', $request->product_id);
+        }
+
         return response()->json($query->paginate(20));
     }
 
