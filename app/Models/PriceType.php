@@ -27,7 +27,7 @@ class PriceType extends Model
 	// 💡 BORRAMOS: public $timestamps = false; (Porque sí tienes created_at y updated_at)
 
 	protected $fillable = [
-		'companies_id', // Clave para el multitenant
+		'company_id', // Clave para el multitenant
 		'name',
 		'slug'
 	];

@@ -14,7 +14,7 @@ class UserController extends Controller
     {
         $auth = $request->user();
 
-        $users = User::where('companies_id', $auth->companies_id)->get();
+        $users = User::where('company_id', $auth->company_id)->get();
 
         return UserResource::collection($users);
     }
@@ -35,7 +35,7 @@ class UserController extends Controller
             'phone'    => 'nullable|string|max:20',
         ]);
 
-        $data['companies_id'] = $auth->companies_id;
+        $data['company_id'] = $auth->company_id;
         $data['password'] = Hash::make($data['password']);
 
         $user = User::create($data);
@@ -47,7 +47,7 @@ class UserController extends Controller
     {
         $auth = $request->user();
 
-        if ($auth->companies_id !== $user->companies_id) {
+        if ($auth->company_id !== $user->company_id) {
             return response()->json(['message' => 'Usuario fuera de tu empresa'], 403);
         }
 
@@ -62,7 +62,7 @@ class UserController extends Controller
             return response()->json(['message' => 'Solo el administrador puede editar usuarios'], 403);
         }
 
-        if ($auth->companies_id !== $user->companies_id) {
+        if ($auth->company_id !== $user->company_id) {
             return response()->json(['message' => 'No puedes editar usuarios de otra empresa'], 403);
         }
 
@@ -97,7 +97,7 @@ class UserController extends Controller
             return response()->json(['message' => 'Solo el administrador puede eliminar usuarios'], 403);
         }
 
-        if ($auth->companies_id !== $user->companies_id) {
+        if ($auth->company_id !== $user->company_id) {
             return response()->json(['message' => 'No puedes eliminar usuarios de otra empresa'], 403);
         }
 

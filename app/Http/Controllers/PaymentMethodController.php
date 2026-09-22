@@ -9,9 +9,9 @@ class PaymentMethodController extends Controller
 {
     public function index(Request $request)
     {
-        $companyId = $request->user()->companies_id;
+        $companyId = $request->user()->company_id;
 
-        $methods = PaymentMethod::where('companies_id', $companyId)
+        $methods = PaymentMethod::where('company_id', $companyId)
             ->with('currency')
             ->get();
 
@@ -22,7 +22,7 @@ class PaymentMethodController extends Controller
     {
         /** @var \App\Models\User $user */
         $user = auth()->user();
-        $companyId = $user->companies_id;
+        $companyId = $user->company_id;
 
         $validated = $request->validate([
             'code' => 'required|string|max:50',
@@ -32,7 +32,7 @@ class PaymentMethodController extends Controller
         ]);
 
         // Verificar duplicados por empresa
-        $exists = PaymentMethod::where('companies_id', $companyId)
+        $exists = PaymentMethod::where('company_id', $companyId)
             ->where('code', $validated['code'])
             ->exists();
 
@@ -40,7 +40,7 @@ class PaymentMethodController extends Controller
             return response()->json(['message' => 'Ya existe un método de pago con ese código en esta empresa.'], 422);
         }
 
-        $validated['companies_id'] = $companyId;
+        $validated['company_id'] = $companyId;
 
         $paymentMethod = PaymentMethod::create($validated);
 
@@ -51,9 +51,9 @@ class PaymentMethodController extends Controller
     {
         /** @var \App\Models\User $user */
         $user = auth()->user();
-        $companyId = $user->companies_id;
+        $companyId = $user->company_id;
 
-        $method = PaymentMethod::where('companies_id', $companyId)
+        $method = PaymentMethod::where('company_id', $companyId)
             ->with('currency')
             ->findOrFail($id);
 
@@ -64,9 +64,9 @@ class PaymentMethodController extends Controller
     {
         /** @var \App\Models\User $user */
         $user = auth()->user();
-        $companyId = $user->companies_id;
+        $companyId = $user->company_id;
 
-        $paymentMethod = PaymentMethod::where('companies_id', $companyId)
+        $paymentMethod = PaymentMethod::where('company_id', $companyId)
             ->findOrFail($id);
 
         $validated = $request->validate([

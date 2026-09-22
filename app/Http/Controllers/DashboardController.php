@@ -42,7 +42,7 @@ class DashboardController extends Controller
     public function stats(Request $request): JsonResponse
     {
         $user = $request->user();
-        $companyId = $user->companies_id;
+        $companyId = $user->company_id;
 
         if (!$companyId) {
             return response()->json(['message' => 'No tienes empresa asociada.'], 403);

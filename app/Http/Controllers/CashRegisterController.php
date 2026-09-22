@@ -63,7 +63,7 @@ class CashRegisterController extends Controller
         // Crear la caja
         $register = CashRegister::create([
             'user_id' => $user->id,
-            'companies_id' => $user->companies_id,
+            'company_id' => $user->company_id,
             'status' => 'open',
             'opened_at' => now(),
             'notes' => $data['notes'] ?? null,

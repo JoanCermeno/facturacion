@@ -18,7 +18,7 @@ class Currency extends Model
     ];
 
     protected $fillable = [
-        'companies_id',
+        'company_id',
         'name',
         'symbol',
         'exchange_rate',
@@ -28,7 +28,7 @@ class Currency extends Model
 
     public function company()
     {
-        return $this->belongsTo(Company::class, 'companies_id');
+        return $this->belongsTo(Company::class);
     }
 
     public function products()

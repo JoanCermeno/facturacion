@@ -13,12 +13,12 @@ class InventoryOperationController extends Controller
     {
         $user = $request->user();
 
-        if (!$user->companies_id) {
+            if (!$user->company_id) {
             return response()->json(['message' => 'No tienes una compañía asociada.'], 403);
         }
 
-        $query = InventoryOperation::with(['details.product', 'details.unit', 'user'])
-            ->where('company_id', $user->companies_id)
+            $query = InventoryOperation::with(['details.product', 'details.unit', 'user'])
+                ->where('company_id', $user->company_id)
             ->orderBy('operation_date', 'desc');
 
         // 📦 Filtro por tipo de operación (cargo, descargo, ajuste)
@@ -66,11 +66,11 @@ class InventoryOperationController extends Controller
 
         $user = $request->user();
 
-        if (!$user->companies_id) {
+            if (!$user->company_id) {
             return response()->json(['message' => 'No tienes una compañía asociada.'], 403);
         }
 
-        $companyId = $user->companies_id;
+            $companyId = $user->company_id;
 
         try {
             $operation = DB::transaction(function () use ($validated, $user, $companyId) {

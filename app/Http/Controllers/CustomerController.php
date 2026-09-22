@@ -11,7 +11,7 @@ class CustomerController extends Controller
     public function index(Request $request)
     {
         $user = $request->user();
-        $customers = Customer::where('companies_id', $user->companies_id)
+        $customers = Customer::where('company_id', $user->company_id)
             ->orderBy('name', 'asc')
             ->paginate(20);
 
@@ -36,7 +36,7 @@ class CustomerController extends Controller
 
       
 
-        $validated['companies_id'] = $user->companies_id;
+        $validated['company_id'] = $user->company_id;
 
         $customer = Customer::create($validated);
 

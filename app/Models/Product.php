@@ -40,7 +40,7 @@ class Product extends Model
 
 	protected $casts = [
 		'cost' => 'float',
-		'companies_id' => 'int',
+		'company_id' => 'int',
 		'department_id' => 'int',
 		'stock' => 'float',
 		'is_decimal' => 'boolean',
@@ -56,7 +56,7 @@ class Product extends Model
 		'is_decimal',
 		'base_unit',
 		'stock',
-		'companies_id',
+		'company_id',
 		'department_id',
 	];
 	//Comprobamos si la empresa tieene seteado el campo de auto generar codigos del producto. 

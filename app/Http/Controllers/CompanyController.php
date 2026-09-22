@@ -20,11 +20,11 @@ class CompanyController extends Controller
     {
         $user = $request->user();
 
-        if (!$user->companies_id) {
+        if (!$user->company_id) {
             return response()->json(['message' => 'No tienes una compañía asociada.'], 404);
         }
 
-        $company = Company::find($user->companies_id)->load('users', 'sellers');
+        $company = Company::find($user->company_id)->load('users', 'sellers');
 
         return response()->json($company);
     }
@@ -39,7 +39,7 @@ class CompanyController extends Controller
             'address'          => 'nullable|string|max:255',
             'phone'            => 'nullable|string|max:255',
             'rif'              => 'nullable|string|max:255',
-            'email'            => ['nullable', 'email', Rule::unique('companies')->ignore($user->companies_id)],
+            'email'            => ['nullable', 'email', Rule::unique('companies')->ignore($user->company_id)],
             'invoice_sequence' => 'nullable|integer|min:1',
             'auto_code_products' => 'nullable|boolean',
             'auto_code_departments' => 'nullable|boolean',
@@ -55,12 +55,12 @@ class CompanyController extends Controller
         ]);
 
         $company = Company::updateOrCreate(
-            ['id' => $user->companies_id],
+            ['id' => $user->company_id],
             $request->only(['name', 'address', 'phone', 'email', 'rif', 'invoice_sequence' , 'profit_formula', 'auto_code_products', 'auto_code_departments', 'product_code_prefix', 'department_code_prefix' , 'logo_path'])
         );
 
-        if (!$user->companies_id) {
-            $user->companies_id = $company->id;
+        if (!$user->company_id) {
+            $user->company_id = $company->id;
             $user->save();
         }
 
@@ -92,7 +92,7 @@ class CompanyController extends Controller
             'address'          => 'nullable|string|max:255', // Nueva columna 'address'
             'phone'            => 'nullable|string|max:255',
             'rif'              => 'nullable|string|max:255',
-            'email'            => ['nullable', 'email', Rule::unique('companies')->ignore($user->companies_id)],
+            'email'            => ['nullable', 'email', Rule::unique('companies')->ignore($user->company_id)],
             'invoice_sequence' => 'nullable|integer|min:1',
             'profit_formula' => 'nullable|string|max:255',
             'auto_code_products' => 'nullable|boolean',
@@ -102,13 +102,13 @@ class CompanyController extends Controller
         ]);
 
         $company = Company::updateOrCreate(
-            ['id' => $user->companies_id],
+            ['id' => $user->company_id],
             $request->only(['name', 'address', 'phone', 'email', 'invoice_sequence', 'profit_formula', 'auto_code_products', 'auto_code_departments', 'product_code_prefix', 'department_code_prefix'])
         );
 
         // Si el usuario aún no tiene compañía, la asociamos
-        if (!$user->companies_id) {
-            $user->companies_id = $company->id;
+        if (!$user->company_id) {
+            $user->company_id = $company->id;
             $user->save();
         }
 
@@ -127,7 +127,7 @@ class CompanyController extends Controller
         ]);
 
         $user = $request->user();
-        $companyId = $user->companies_id;
+        $companyId = $user->company_id;
         $company = Company::find($companyId);
 
         // 🚨 CORRECCIÓN 1: Usar storePublicly para indicar el disk 'public' 🚨

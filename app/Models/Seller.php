@@ -29,7 +29,7 @@ class Seller extends Model
 
 	protected $casts = [
 		'commission' => 'float',
-		'companies_id' => 'int'
+		'company_id' => 'int'
 	];
 
 	protected $fillable = [
@@ -37,12 +37,12 @@ class Seller extends Model
 		'ci',
 		'phone',
 		'commission',
-		'companies_id',
+		'company_id',
 		'commission_type' // sale o utility
 	];
 
 	public function company()
 	{
-		return $this->belongsTo(Company::class, 'companies_id');
+		return $this->belongsTo(Company::class);
 	}
 }

@@ -6,12 +6,12 @@ use Tests\TestCase;
 use App\Models\User;
 use App\Models\Company;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-
+use PHPUnit\Framework\Attributes\Test;
 class CashierTest extends TestCase
 {
     use RefreshDatabase;
 
-    /** @test */
+   #[Test]
     public function un_admin_puede_crear_un_cajero()
     {
         $company = Company::factory()->create();
@@ -19,7 +19,7 @@ class CashierTest extends TestCase
             'role' => 'admin',
             'companies_id' => $company->id,
         ]);
-
+        /** @var User $admin */
         $response = $this->actingAs($admin)->postJson('/api/cashiers', [
             'name' => 'Juan Cajero',
             'email' => 'cajero@example.com',
@@ -39,7 +39,7 @@ class CashierTest extends TestCase
         ]);
     }
 
-    /** @test */
+    #[Test]
     public function un_usuario_no_admin_no_puede_crear_cajeros()
     {
         $company = Company::factory()->create();
@@ -47,7 +47,9 @@ class CashierTest extends TestCase
             'role' => 'cashier',
             'companies_id' => $company->id,
         ]);
-
+        /**
+         * @var User $user
+         */
         $response = $this->actingAs($user)->postJson('/api/cashiers', [
             'name' => 'Juanito',
             'email' => 'juanito@example.com',
@@ -61,14 +63,16 @@ class CashierTest extends TestCase
             ]);
     }
 
-    /** @test */
+    #[Test]
     public function un_admin_sin_empresa_no_puede_crear_cajeros()
     {
         $admin = User::factory()->create([
             'role' => 'admin',
             'companies_id' => null,
         ]);
-
+        /**
+         * @var User $admin 
+         */
         $response = $this->actingAs($admin)->postJson('/api/cashiers', [
             'name' => 'Pepe',
             'email' => 'pepe@example.com',
@@ -82,7 +86,7 @@ class CashierTest extends TestCase
             ]);
     }
 
-    /** @test */
+    #[Test]
     public function un_admin_puede_listar_los_cajeros_de_su_empresa()
     {
         $company = Company::factory()->create();
@@ -95,7 +99,9 @@ class CashierTest extends TestCase
             'role' => 'cashier',
             'companies_id' => $company->id,
         ]);
-
+         /**
+         * @var User $admin 
+         */
         $response = $this->actingAs($admin)->getJson('/api/cashiers');
 
         $response->assertStatus(200)

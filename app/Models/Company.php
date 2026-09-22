@@ -45,7 +45,7 @@ class Company extends Model
      */
     public function users()
     {
-        return $this->hasMany(User::class, 'companies_id');
+        return $this->hasMany(User::class, 'company_id');
     }
 
     /**
@@ -53,7 +53,7 @@ class Company extends Model
      */
     public function products()
     {
-        return $this->hasMany(Product::class, 'companies_id');
+        return $this->hasMany(Product::class, 'company_id');
     }
 
     /**
@@ -61,6 +61,6 @@ class Company extends Model
      */
     public function sellers()
     {
-        return $this->hasMany(Seller::class, 'companies_id');
+        return $this->hasMany(Seller::class, 'company_id');
     }
 }

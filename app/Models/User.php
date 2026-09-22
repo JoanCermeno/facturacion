@@ -18,7 +18,7 @@ class User extends Authenticatable implements FilamentUser
     protected $table = 'users';
 
     protected $casts = [
-        'companies_id' => 'int'
+        'company_id' => 'int'
     ];
 
     protected $fillable = [
@@ -26,7 +26,7 @@ class User extends Authenticatable implements FilamentUser
         'email',
         'password',
         'role',
-        'companies_id',     
+        'company_id',     
     ];
 
     protected $hidden = [
@@ -35,7 +35,7 @@ class User extends Authenticatable implements FilamentUser
 
     public function company()
     {
-        return $this->belongsTo(Company::class, 'companies_id');
+        return $this->belongsTo(Company::class);
     }
 
     // AGREGA ESTA FUNCIÓN COMPLETA AL FINAL DE TU MODELO

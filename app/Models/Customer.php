@@ -37,12 +37,12 @@ class Customer extends Model
 		'email',
 		'address',
 		'phone',
-		'companies_id'
+		'company_id'
 	];
 
 
 	public function company()
     {
-        return $this->belongsTo(Company::class, 'companies_id');
+		return $this->belongsTo(Company::class);
     }
 }

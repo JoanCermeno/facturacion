@@ -10,7 +10,7 @@ class PaymentMethod extends Model
     use HasFactory;
 
     protected $fillable = [
-        'companies_id',
+        'company_id',
         'code',
         'description',
         'currency_id',
@@ -20,7 +20,7 @@ class PaymentMethod extends Model
     // 🔗 Relaciones
     public function company()
     {
-        return $this->belongsTo(Company::class, 'companies_id');
+        return $this->belongsTo(Company::class);
     }
 
     public function currency()

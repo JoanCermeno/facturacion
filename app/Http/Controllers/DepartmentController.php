@@ -13,11 +13,11 @@ class DepartmentController extends Controller
     {
         $user = $request->user();
 
-        if (!$user->companies_id) {
+            if (!$user->company_id) {
             return response()->json(['message' => 'No tienes una empresa asociada.'], 403);
         }
 
-        $departments = Department::where('companies_id', $user->companies_id)->get();
+            $departments = Department::where('company_id', $user->company_id)->get();
 
         return response()->json($departments);
     }
@@ -27,11 +27,11 @@ class DepartmentController extends Controller
     {
         $user = $request->user();
 
-        if (!$user->companies_id) {
+            if (!$user->company_id) {
             return response()->json(['message' => 'Debes tener una empresa registrada.'], 403);
         }
 
-        $company = Company::find($user->companies_id);
+            $company = Company::find($user->company_id);
 
         // ✅ Reglas base
         $rules = [
@@ -47,14 +47,14 @@ class DepartmentController extends Controller
         $data = $request->validate($rules);
 
         // ✅ Vincular a la compañía del usuario
-        $data['companies_id'] = $user->companies_id;
+            $data['company_id'] = $user->company_id;
 
         // ✅ Si autogenera código → generarlo aquí
         if ($company->auto_code_departments) {
             $prefix = $company->department_code_prefix ?? 'DEP';
 
             // Buscar el último registro con ese prefijo
-            $lastCode = Department::where('companies_id', $company->id)
+                $lastCode = Department::where('company_id', $company->id)
                 ->where('code', 'like', $prefix . '-%')
                 ->orderBy('id', 'desc')
                 ->value('code');
@@ -82,10 +82,10 @@ class DepartmentController extends Controller
     public function update(Request $request, $id)
     {
         $user = $request->user();
-        $company = Company::find($user->companies_id);
+            $company = Company::find($user->company_id);
 
         // Verificar que el departamento exista y pertenezca a la compañía
-        $department = Department::where('companies_id', $user->companies_id)->findOrFail($id);
+            $department = Department::where('company_id', $user->company_id)->findOrFail($id);
 
         // ✅ Reglas base
         $rules = [
@@ -119,7 +119,7 @@ class DepartmentController extends Controller
     {
         $user = $request->user();
 
-        $department = Department::where('companies_id', $user->companies_id)->findOrFail($id);
+            $department = Department::where('company_id', $user->company_id)->findOrFail($id);
 
         $department->delete();
 

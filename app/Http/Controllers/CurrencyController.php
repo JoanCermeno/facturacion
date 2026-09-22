@@ -58,7 +58,7 @@ class CurrencyController extends Controller
     {
         /** @var \App\Models\User $user */
         $user = auth()->user();
-        $currencies = Currency::where('companies_id', $user->companies_id)->get();
+        $currencies = Currency::where('company_id', $user->company_id)->get();
 
         return response()->json(
             [
@@ -81,7 +81,7 @@ class CurrencyController extends Controller
 
         /** @var \App\Models\User $user */
         $user = auth()->user();
-        $validated['companies_id'] = $user->companies_id;
+        $validated['company_id'] = $user->company_id;
 
         $currency = Currency::create($validated);
 
@@ -122,11 +122,11 @@ class CurrencyController extends Controller
 
         /** @var \App\Models\User $user */
         $user = auth()->user();
-        $companiesId = $user->companies_id;
+        $companiesId = $user->company_id;
 
         // ✅ Unicidad del símbolo dentro de la empresa
         if (isset($validated['symbol'])) {
-            $exists = Currency::where('companies_id', $companiesId)->where('symbol', $validated['symbol'])->where('id', '!=', $currency->id)->exists();
+            $exists = Currency::where('company_id', $companiesId)->where('symbol', $validated['symbol'])->where('id', '!=', $currency->id)->exists();
 
             if ($exists) {
                 return response()->json(
@@ -140,7 +140,7 @@ class CurrencyController extends Controller
 
         // ✅ No permitir dejar sin moneda base
         if ($currency->is_base && isset($validated['is_base']) && $validated['is_base'] == false) {
-            $existsAnother = Currency::where('companies_id', $companiesId)->where('id', '!=', $currency->id)->where('is_base', true)->exists();
+            $existsAnother = Currency::where('company_id', $companiesId)->where('id', '!=', $currency->id)->where('is_base', true)->exists();
 
             if (!$existsAnother) {
                 return response()->json(
@@ -155,7 +155,7 @@ class CurrencyController extends Controller
         // ✅ Si se marca esta como base
         if (isset($validated['is_base']) && $validated['is_base'] == true) {
             // Desmarcar las demás monedas
-            Currency::where('companies_id', $companiesId)
+            Currency::where('company_id', $companiesId)
                 ->where('id', '!=', $currency->id)
                 ->update(['is_base' => false]);
 
@@ -167,7 +167,7 @@ class CurrencyController extends Controller
         $currency->update($validated);
 
         // ✅ Reconfirmar que la moneda base actual tenga rate = 1, por seguridad
-        $base = Currency::where('companies_id', $companiesId)->where('is_base', true)->first();
+        $base = Currency::where('company_id', $companiesId)->where('is_base', true)->first();
 
         if ($base) {
             if ($base->exchange_rate != 1) {
@@ -204,10 +204,10 @@ class CurrencyController extends Controller
     {
         /** @var \App\Models\User $user */
         $user = auth()->user();
-        $companyId = $user->companies_id;
+        $companyId = $user->company_id;
 
         // ✅ Obtener la moneda base
-        $base = Currency::where('companies_id', $companyId)
+        $base = Currency::where('company_id', $companyId)
             ->where('is_base', true)
             ->first();
 
@@ -218,7 +218,7 @@ class CurrencyController extends Controller
         }
 
         // ✅ Obtener las demás monedas
-        $currencies = Currency::where('companies_id', $companyId)
+        $currencies = Currency::where('company_id', $companyId)
             ->where('id', '!=', $base->id)
             ->get();
 
