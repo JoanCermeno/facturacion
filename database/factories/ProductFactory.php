@@ -15,7 +15,7 @@ class ProductFactory extends Factory
     public function definition(): array
     {
         return [
-            'companies_id' => Company::factory(),
+            'company_id' => Company::factory(),
             'department_id' => Department::factory(),
             'code' => strtoupper($this->faker->unique()->lexify('DEP???')),
             'name' => $this->faker->word(),

@@ -10,10 +10,8 @@ return new class extends Migration
     {
         Schema::create('departments', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('companies_id')
-                  ->constrained('companies')
-                  ->cascadeOnUpdate()
-                  ->cascadeOnDelete();
+            $table->unsignedBigInteger('company_id');
+                $table->foreign('company_id')->references('id')->on('companies')->cascadeOnUpdate()->cascadeOnDelete();
             $table->string('code')->unique();
             $table->string('description');
             $table->enum('type', ['service', 'unit'])->default('unit'); 

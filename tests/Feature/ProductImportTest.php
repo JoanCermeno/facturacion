@@ -14,13 +14,13 @@ describe('Product Import', function () {
 
         // Crear moneda base para la empresa
         Currency::factory()->create([
-            'companies_id' => $company->id,
+            'company_id' => $company->id,
             'is_base' => true,
         ]);
 
         // Crear usuario asociado a la empresa
         $user = User::factory()->create([
-            'companies_id' => $company->id,
+            'company_id' => $company->id,
         ]);
 
         // Datos de productos para importar
@@ -60,19 +60,19 @@ describe('Product Import', function () {
         $this->assertDatabaseHas('products', [
             'name' => 'Producto 1',
             'code' => 'P1',
-            'companies_id' => $company->id,
+            'company_id' => $company->id,
         ]);
 
         $this->assertDatabaseHas('products', [
             'name' => 'Producto 2',
             'code' => 'P2',
-            'companies_id' => $company->id,
+            'company_id' => $company->id,
         ]);
 
         // Verificar que se creó el departamento "Carga Masiva"
         $this->assertDatabaseHas('departments', [
             'description' => 'Carga Masiva',
-            'companies_id' => $company->id,
+            'company_id' => $company->id,
             'code' => 'CARGA-MASIVA-' . $company->id,
         ]);
     });

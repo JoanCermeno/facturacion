@@ -16,23 +16,23 @@ beforeEach(function () {
     $this->currency = Currency::factory()->create();
 
     // 🚀 LA CORRECCIÓN: Creamos los Tipos de Precio para la empresa
-    $this->priceTypeContado = PriceType::create(['companies_id' => $this->company->id, 'name' => 'Contado', 'slug' => 'contado']);
-    $this->priceTypeMayor = PriceType::create(['companies_id' => $this->company->id, 'name' => 'Mayor', 'slug' => 'mayor']);
-    $this->priceTypeCredito = PriceType::create(['companies_id' => $this->company->id, 'name' => 'Crédito', 'slug' => 'credito']);
+    $this->priceTypeContado = PriceType::create(['company_id' => $this->company->id, 'name' => 'Contado', 'slug' => 'contado']);
+    $this->priceTypeMayor = PriceType::create(['company_id' => $this->company->id, 'name' => 'Mayor', 'slug' => 'mayor']);
+    $this->priceTypeCredito = PriceType::create(['company_id' => $this->company->id, 'name' => 'Crédito', 'slug' => 'credito']);
 
     $this->admin = User::factory()->create([
         'role' => 'admin',
-        'companies_id' => $this->company->id,
+        'company_id' => $this->company->id,
     ]);
 
     $this->department = Department::factory()->create([
-        'companies_id' => $this->company->id,
+        'company_id' => $this->company->id,
     ]);
 });
 
 test('un admin puede ver todos los productos que le pertenecen a su empresa', function () {
     $product = Product::factory()->create([
-        'companies_id' => $this->company->id,
+        'company_id' => $this->company->id,
         'department_id' => $this->department->id,
         'currency_id' => $this->currency->id, // Aseguramos que tenga currency_id si lo requiere
     ]);
@@ -50,7 +50,7 @@ test('un admin puede ver todos los productos que le pertenecen a su empresa', fu
                 'data' => [
                     '*' => [
                         'id',
-                        'companies_id',
+                        'company_id',
                         'department_id',
                         'code',
                         'name',
@@ -89,7 +89,7 @@ test('un admin puede crear un producto', function () {
         'cost' => 100,
         'is_decimal' => false,
         'base_unit' => 'unit',
-        'companies_id' => $this->company->id,
+        'company_id' => $this->company->id,
         'department_id' => $this->department->id,
         'currency_id' => $this->currency->id
     ]);
@@ -104,7 +104,7 @@ test('un admin puede crear un producto', function () {
             'cost' => 100,
             'base_unit' => 'unit', // 👈 ESTE ERA EL DETALLE (minúscula)
             'is_decimal' => false,
-            'companies_id' => $this->company->id,
+            'company_id' => $this->company->id,
             'department_id' => $this->department->id,
         ],
     ]);
@@ -119,7 +119,7 @@ test('un admin puede crear un producto', function () {
 
 test('un admin puede actualizar un producto', function () {
     $product = Product::factory()->create([
-        'companies_id' => $this->company->id,
+        'company_id' => $this->company->id,
         'department_id' => $this->department->id,
         'currency_id' => $this->currency->id,
         'cost' => 100,
@@ -142,7 +142,7 @@ test('un admin puede actualizar un producto', function () {
                 'description' => 'Nueva descripción del producto',
                 'cost' => 150,
                 'base_unit' => 'Box', // Asumiendo que se formatea
-                'companies_id' => $this->company->id,
+                'company_id' => $this->company->id,
                 'department_id' => $this->department->id,
             ],
         ]);
@@ -157,7 +157,7 @@ test('un admin puede actualizar un producto', function () {
 
 test('un admin puede eliminar un producto', function () {
     $product = Product::factory()->create([
-        'companies_id' => $this->company->id,
+        'company_id' => $this->company->id,
         'department_id' => $this->department->id,
         'currency_id' => $this->currency->id,
     ]);

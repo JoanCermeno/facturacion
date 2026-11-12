@@ -13,7 +13,7 @@ class DepartmentFactory extends Factory
     public function definition()
     {
         return [
-            'companies_id' => Company::factory(),
+            'company_id' => Company::factory(),
             'code' => strtoupper($this->faker->unique()->lexify('DEP???')),
             'description' => $this->faker->word(),
             'type' => $this->faker->randomElement(['unit', 'service']),

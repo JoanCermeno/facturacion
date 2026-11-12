@@ -10,9 +10,8 @@ return new class extends Migration
     {
         Schema::create('currencies', function (Blueprint $table) {
         $table->id();
-        $table->foreignId('companies_id')
-            ->constrained('companies')
-            ->onDelete('cascade'); // Si eliminas la empresa, se eliminan sus monedas
+        $table->unsignedBigInteger('company_id');
+        $table->foreign('company_id')->references('id')->on('companies')->onDelete('cascade'); // Si eliminas la empresa, se eliminan sus monedas
         $table->string('symbol', 5); // Ej: USD, VES, COP
         $table->string('name', 50);  // Ej: Dólar, Bolívar, Peso Colombiano
         $table->decimal('exchange_rate', 15, 6); // Tasa (cuánto vale 1 USD en esa moneda)
@@ -20,7 +19,7 @@ return new class extends Migration
         $table->enum('conversion_type', ['multiply', 'divide'])->default('multiply');
         $table->timestamps();
 
-        $table->unique(['companies_id', 'symbol']); // Cada empresa no puede repetir el mismo símbolo
+        $table->unique(['company_id', 'symbol']); // Cada empresa no puede repetir el mismo símbolo
     });
 
     }

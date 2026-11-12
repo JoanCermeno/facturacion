@@ -19,11 +19,11 @@ class ProductImportController extends Controller
     {
         $user = $request->user();
 
-        if (!$user->companies_id) {
+        if (!$user->company_id) {
             return response()->json(['message' => 'No tienes empresa asociada.'], 403);
         }
 
-        $companies_id = $user->companies_id;
+        $company_id = $user->company_id;
 
         // Validar que el request tenga un array de productos
         $validator = Validator::make($request->all(), [
@@ -44,7 +44,7 @@ class ProductImportController extends Controller
         }
 
         try {
-            $result = $this->productImportService->importProducts($request->products, $companies_id);
+            $result = $this->productImportService->importProducts($request->products, $company_id);
 
             return response()->json([
                 'message' => 'Importación completada.',

@@ -13,11 +13,11 @@ test('un admin puede listar los métodos de pago de su empresa', function () {
 
     $admin = User::factory()->create([
         'role' => 'admin',
-        'companies_id' => $company->id,
+        'company_id' => $company->id,
     ]);
 
     $currency = Currency::factory()->create([
-        'companies_id' => $company->id,
+        'company_id' => $company->id,
         'name' => 'Dólar',
         'symbol' => 'USD',
         'exchange_rate' => 1,
@@ -25,7 +25,7 @@ test('un admin puede listar los métodos de pago de su empresa', function () {
     ]);
 
     PaymentMethod::factory()->count(3)->create([
-        'companies_id' => $company->id,
+        'company_id' => $company->id,
         'currency_id' => $currency->id,
     ]);
 
@@ -35,7 +35,7 @@ test('un admin puede listar los métodos de pago de su empresa', function () {
         ->assertJsonStructure([
             '*' => [
                 'id',
-                'companies_id',
+                'company_id',
                 'code',
                 'description',
                 'currency_id',
@@ -51,12 +51,12 @@ test('un admin puede crear un metodo de pago', function () {
 
     $admin = User::factory()->create([
         'role' => 'admin',
-        'companies_id' => $company->id,
+        'company_id' => $company->id,
     ]);
 
     // Usar el nombre "Bolívar Venezolano" para que coincida con lo que esperas en el fragmento y la respuesta de tu API
     $currency = Currency::factory()->create([
-        'companies_id' => $company->id,
+        'company_id' => $company->id,
         'name' => 'Bolívar Venezolano', // Corregido aquí
         'symbol' => 'VES',
         'exchange_rate' => 36.5,
@@ -81,14 +81,14 @@ test('un admin puede crear un metodo de pago', function () {
             'description' => 'Pago Móvil Banco Venezuela',
             'currency_id' => $currency->id,
             'status' => 'activo',
-            'companies_id' => $company->id,
+            'company_id' => $company->id,
             // Las claves 'id', 'created_at', 'updated_at' son dinámicas, no se prueban en un fragmento simple
             // La clave 'currency' es un objeto anidado, lo verificamos por separado o en la estructura.
         ])
         ->assertJson([ // Usamos assertJson para verificar la estructura con la relación cargada.
             'currency' => [
                 'id' => $currency->id,
-                'companies_id' => $company->id,
+                'company_id' => $company->id,
                 'symbol' => 'VES',
                 'name' => 'Bolívar Venezolano', // Este es el valor que causaba el fallo de coincidencia
                 'exchange_rate' => 36.5,
@@ -99,7 +99,7 @@ test('un admin puede crear un metodo de pago', function () {
 
     $this->assertDatabaseHas('payment_methods', [
         'code' => 'PAGOMOVIL',
-        'companies_id' => $company->id,
+        'company_id' => $company->id,
         'currency_id' => $currency->id, // Asegurarse de que el currency_id es correcto
     ]);
 });
@@ -108,15 +108,15 @@ test('un admin puede actualizar un método de pago', function () {
     $company = Company::factory()->create();
     $admin = User::factory()->create([
         'role' => 'admin',
-        'companies_id' => $company->id,
+        'company_id' => $company->id,
     ]);
 
     $currency = Currency::factory()->create([
-        'companies_id' => $company->id,
+        'company_id' => $company->id,
     ]);
 
     $method = PaymentMethod::factory()->create([
-        'companies_id' => $company->id,
+        'company_id' => $company->id,
         'currency_id' => $currency->id,
         'code' => 'EFECTIVOUSD',
         'status' => 'activo',
@@ -143,15 +143,15 @@ test('un admin puede eliminar un método de pago', function () {
     $company = Company::factory()->create();
     $admin = User::factory()->create([
         'role' => 'admin',
-        'companies_id' => $company->id,
+        'company_id' => $company->id,
     ]);
 
     $currency = Currency::factory()->create([
-        'companies_id' => $company->id,
+        'company_id' => $company->id,
     ]);
 
     $method = PaymentMethod::factory()->create([
-        'companies_id' => $company->id,
+        'company_id' => $company->id,
         'currency_id' => $currency->id,
         'code' => 'ZELLE',
     ]);

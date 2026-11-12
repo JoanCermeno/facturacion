@@ -35,7 +35,7 @@ class CurrencyFactory extends Factory
             'symbol' => $currency['symbol'],
             'exchange_rate' => $this->faker->randomFloat(2, 0.1, 5000),
             'is_base' => false,
-            'companies_id' => \App\Models\Company::factory(),
+            'company_id' => \App\Models\Company::factory(),
         ];
     }
 

@@ -11,7 +11,7 @@ return new class extends Migration
         Schema::create('cash_registers', function (Blueprint $table) {
             $table->id();
             $table->unsignedBigInteger('user_id');
-            $table->unsignedBigInteger('companies_id');
+            $table->unsignedBigInteger('company_id');
             $table->enum('status', ['open', 'closed'])->default('open');
             $table->timestamp('opened_at')->useCurrent();
             $table->timestamp('closed_at')->nullable();
@@ -19,7 +19,7 @@ return new class extends Migration
             $table->timestamps();
 
             $table->foreign('user_id')->references('id')->on('users')->onUpdate('cascade');
-            $table->foreign('companies_id')->references('id')->on('companies')->onUpdate('cascade');
+            $table->foreign('company_id')->references('id')->on('companies')->onUpdate('cascade');
         });
     }
 

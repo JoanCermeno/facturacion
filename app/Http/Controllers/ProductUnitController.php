@@ -20,7 +20,7 @@ class ProductUnitController extends Controller
         $user = $request->user();
 
         // 2. Validación: ¿Tiene empresa asociada?
-        if (!$user->companies_id) {
+        if (!$user->company_id) {
             return response()->json(['message' => 'No tienes empresa asociada.'], 403);
         }
 
@@ -29,7 +29,7 @@ class ProductUnitController extends Controller
 
         // 4. Filtro Multitenant: Solo presentaciones de productos de SU empresa
         $query->whereHas('product', function ($q) use ($user) {
-            $q->where('companies_id', $user->companies_id);
+            $q->where('company_id', $user->company_id);
         });
 
         // 5. Filtro Opcional: Por ID de producto
@@ -90,7 +90,7 @@ class ProductUnitController extends Controller
             $costPerUnit = $product->cost * $unit->conversion_factor;
 
             // C. 🚀 MAGIA DINÁMICA: Traer los tipos de precio DE ESTA EMPRESA
-            $priceTypes = PriceType::where('companies_id', $user->companies_id)->get();
+            $priceTypes = PriceType::where('company_id', $user->company_id)->get();
 
             // D. Crear los precios y el historial dinámicamente
             foreach ($priceTypes as $pt) {
@@ -145,13 +145,13 @@ class ProductUnitController extends Controller
         // 1. Obtenemos el usuario y verificamos su empresa
         $user = $request->user();
 
-        if (!$user->companies_id) {
+        if (!$user->company_id) {
             return response()->json(['message' => 'No tienes empresa asociada.'], 403);
         }
 
         // 1. Buscamos la unidad (Cargamos el producto y los precios de una vez para optimizar)
         $unit = ProductUnit::with(['product', 'prices'])->whereHas('product', function ($query) use ($user) {
-            $query->where('companies_id', $user->companies_id);
+            $query->where('company_id', $user->company_id);
         })->findOrFail($id);
 
         // 2. Validación (Agregamos unit_type por si necesitan corregir un error de tipeo)

@@ -14,19 +14,19 @@ test('un usuario puede abrir una caja con multiples metodos de pago', function (
     
     // El usuario debe estar vinculado a la empresa
     $user = User::factory()->create([
-        'companies_id' => $company->id,
+        'company_id' => $company->id,
         'role' => 'cashier',
     ]);
 
     // Crear moneda base para el método de pago
     $currency = Currency::factory()->create([
-        'companies_id' => $company->id,
+        'company_id' => $company->id,
         'is_base' => true,
         'exchange_rate' => 1
     ]);
 
-    $paymentMethod1 = PaymentMethod::factory()->create(['companies_id' => $company->id, 'currency_id' => $currency->id]);
-    $paymentMethod2 = PaymentMethod::factory()->create(['companies_id' => $company->id, 'currency_id' => $currency->id]);
+    $paymentMethod1 = PaymentMethod::factory()->create(['company_id' => $company->id, 'currency_id' => $currency->id]);
+    $paymentMethod2 = PaymentMethod::factory()->create(['company_id' => $company->id, 'currency_id' => $currency->id]);
 
     $this->actingAs($user)
         ->postJson('/api/cash-registers', [
@@ -53,22 +53,22 @@ test('un usuario no puede abrir dos cajas al mismo tiempo', function () {
     $company = Company::factory()->create();
     
     $user = User::factory()->create([
-        'companies_id' => $company->id,
+        'company_id' => $company->id,
     ]);
 
     // Crear una caja ya abierta
     CashRegister::create([
         'user_id' => $user->id,
-        'companies_id' => $company->id,
+        'company_id' => $company->id,
         'status' => 'open',
     ]);
 
     $currency = Currency::factory()->create([
-        'companies_id' => $company->id,
+        'company_id' => $company->id,
         'is_base' => true,
     ]);
     
-    $paymentMethod = PaymentMethod::factory()->create(['companies_id' => $company->id, 'currency_id' => $currency->id]);
+    $paymentMethod = PaymentMethod::factory()->create(['company_id' => $company->id, 'currency_id' => $currency->id]);
 
     $this->actingAs($user)
         ->postJson('/api/cash-registers', [
@@ -84,19 +84,19 @@ test('un usuario puede cerrar su caja abierta', function () {
     $company = Company::factory()->create();
     
     $user = User::factory()->create([
-        'companies_id' => $company->id,
+        'company_id' => $company->id,
     ]);
 
     $currency = Currency::factory()->create([
-        'companies_id' => $company->id,
+        'company_id' => $company->id,
         'is_base' => true,
     ]);
 
-    $paymentMethod = PaymentMethod::factory()->create(['companies_id' => $company->id, 'currency_id' => $currency->id]);
+    $paymentMethod = PaymentMethod::factory()->create(['company_id' => $company->id, 'currency_id' => $currency->id]);
 
     $register = CashRegister::create([
         'user_id' => $user->id,
-        'companies_id' => $company->id,
+        'company_id' => $company->id,
         'status' => 'open',
     ]);
 
@@ -129,11 +129,11 @@ test('un usuario puede cerrar su caja abierta', function () {
 
 test('Listar la caja activa actual (current)', function () {
     $company = Company::factory()->create();
-    $user = User::factory()->create(['companies_id' => $company->id]);
+    $user = User::factory()->create(['company_id' => $company->id]);
     
     $register = CashRegister::create([
         'user_id' => $user->id,
-        'companies_id' => $company->id,
+        'company_id' => $company->id,
         'status' => 'open',
         'notes' => 'Caja de prueba'
     ]);

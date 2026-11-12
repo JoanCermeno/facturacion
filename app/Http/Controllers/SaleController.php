@@ -29,7 +29,7 @@ class SaleController extends Controller
             'payments.paymentMethod.currency',
             'invoice',
         ])
-            ->where('company_id', $user->companies_id)
+            ->where('company_id', $user->company_id)
             ->orderBy('created_at', 'desc');
 
         // Si es cajero, solo sus ventas
@@ -125,7 +125,7 @@ class SaleController extends Controller
             $invoiceNumber = $company->invoice_sequence ?? 1;
 
             $invoice = Invoice::create([
-                'company_id' => $user->companies_id,
+                'company_id' => $user->company_id,
                 'invoice_number' => $invoiceNumber,
                 'type' => 'sale',
             ]);
@@ -138,7 +138,7 @@ class SaleController extends Controller
                 'user_id' => $user->id,
                 'client_id' => $data['customer_id'] ?? null,
                 'seller_id' => $data['seller_id'] ?? null,
-                'company_id' => $user->companies_id,
+                'company_id' => $user->company_id,
                 'invoice_id' => $invoice->id,
                 'cash_register_id' => $register->id,
                 'commission_percentage' => 0,
@@ -284,7 +284,7 @@ class SaleController extends Controller
             'user:id,name',
             'invoice',
         ])
-            ->where('company_id', $user->companies_id)
+            ->where('company_id', $user->company_id)
             ->findOrFail($id);
 
         return response()->json([

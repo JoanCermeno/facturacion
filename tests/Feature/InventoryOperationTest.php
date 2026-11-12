@@ -15,17 +15,17 @@ test('un usuario puede crear una operación de inventario con items', function (
 
     // Crear usuario autenticado
     $user = User::factory()->create([
-        'companies_id' => $company->id,
+        'company_id' => $company->id,
     ]);
 
     // Crear productos asociados a la compañía
     $product1 = Product::factory()->create([
-        'companies_id' => $company->id,
+        'company_id' => $company->id,
         'stock' => 10,
     ]);
 
     $product2 = Product::factory()->create([
-        'companies_id' => $company->id,
+        'company_id' => $company->id,
         'stock' => 5,
     ]);
 

@@ -14,7 +14,7 @@ class PaymentMethodFactory extends Factory
     public function definition(): array
     {
         return [
-            'companies_id' => Company::factory(),
+            'company_id' => Company::factory(),
             'code' => strtoupper($this->faker->unique()->lexify('PAY????')),
             'description' => ucfirst($this->faker->words(2, true)),
             'currency_id' => Currency::factory(),

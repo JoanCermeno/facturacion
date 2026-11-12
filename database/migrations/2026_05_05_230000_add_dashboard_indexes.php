@@ -19,7 +19,7 @@ return new class extends Migration {
 
         // ── Índice 3: Productos por empresa y stock ──────────────────────────
         Schema::table('products', function (Blueprint $table) {
-            $table->index(['companies_id', 'stock'], 'products_companies_id_stock_index');
+            $table->index(['company_id', 'stock'], 'products_company_id_stock_index');
         });
     }
 
@@ -34,7 +34,7 @@ return new class extends Migration {
         });
 
         Schema::table('products', function (Blueprint $table) {
-            $table->dropIndex(['companies_id', 'stock']);
+            $table->dropIndex('products_company_id_stock_index');
         });
     }
 };

@@ -14,7 +14,7 @@ class SellerController extends Controller
         $user = $request->user();
 
         // Verificar que el usuario tenga empresa
-        if (!$user->companies_id) {
+        if (!$user->company_id) {
             return response()->json(['message' => 'Debes tener una empresa registrada antes de añadir vendedores.'], 403);
         }
 
@@ -32,7 +32,7 @@ class SellerController extends Controller
         ]);
 
         // Asociar vendedor a la empresa del admin    
-        $data['companies_id'] = $user->companies_id;
+        $data['company_id'] = $user->company_id;
   
         $seller = Seller::create($data);
        
@@ -48,14 +48,14 @@ class SellerController extends Controller
     {
         $user = $request->user();
 
-        if (!$user->companies_id) {
+        if (!$user->company_id) {
             return response()->json(['message' => 'No tienes empresa asociada.'], 403);
         }
         // parametros de busqueda
         $search = $request->input('search');
         $perPage = $request->input('per_page', 15);
 
-        $query = Seller::where('companies_id', $user->companies_id);
+        $query = Seller::where('company_id', $user->company_id);
 
         if($search){
             $query->where(function ($q) use ($search) {
@@ -84,7 +84,7 @@ class SellerController extends Controller
         $user = $request->user();
 
         // Debe tener empresa
-        if (!$user->companies_id) {
+        if (!$user->company_id) {
             return response()->json(['message' => 'No tienes empresa asociada.'], 403);
         }
 

@@ -18,9 +18,9 @@ class ProductsSeeder extends Seeder
         // Producto 1: Sardinas en lata
         // =============================
         $sardinaId = DB::table('products')->insertGetId([
-            'companies_id' => 1,
+            'company_id' => 1,
             'department_id' => DB::table('departments')->insertGetId([
-                'companies_id' => 1,
+                'company_id' => 1,
                 'code' => 'DEP-001',
                 'description' => 'Viveres',
                 'type' => 'unit',
@@ -46,7 +46,7 @@ class ProductsSeeder extends Seeder
         // Producto 2: Aceite 20W50
         // =============================
         $aceiteId = DB::table('products')->insertGetId([
-            'companies_id' => 1,
+            'company_id' => 1,
             'department_id' => 1,
             'code' => 'PRD-002',
             'name' => 'Aceite 20W50',
@@ -67,7 +67,7 @@ class ProductsSeeder extends Seeder
         // Producto 3: Arroz
         // =============================
         $arrozId = DB::table('products')->insertGetId([
-            'companies_id' => 1,
+            'company_id' => 1,
             'department_id' => 1,
             'code' => 'PRD-003',
             'name' => 'Arroz Blanco',
@@ -89,7 +89,7 @@ class ProductsSeeder extends Seeder
         // Producto 4: Agua mineral
         // =============================
         $aguaId = DB::table('products')->insertGetId([
-            'companies_id' => 1,
+            'company_id' => 1,
             'department_id' => 1,
             'code' => 'PRD-004',
             'name' => 'Agua Mineral',

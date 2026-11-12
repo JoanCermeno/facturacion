@@ -17,7 +17,7 @@ class CashierTest extends TestCase
         $company = Company::factory()->create();
         $admin = User::factory()->create([
             'role' => 'admin',
-            'companies_id' => $company->id,
+            'company_id' => $company->id,
         ]);
         /** @var User $admin */
         $response = $this->actingAs($admin)->postJson('/api/cashiers', [
@@ -35,7 +35,7 @@ class CashierTest extends TestCase
         $this->assertDatabaseHas('users', [
             'email' => 'cajero@example.com',
             'role' => 'cashier',
-            'companies_id' => $company->id,
+            'company_id' => $company->id,
         ]);
     }
 
@@ -45,7 +45,7 @@ class CashierTest extends TestCase
         $company = Company::factory()->create();
         $user = User::factory()->create([
             'role' => 'cashier',
-            'companies_id' => $company->id,
+            'company_id' => $company->id,
         ]);
         /**
          * @var User $user
@@ -68,7 +68,7 @@ class CashierTest extends TestCase
     {
         $admin = User::factory()->create([
             'role' => 'admin',
-            'companies_id' => null,
+            'company_id' => null,
         ]);
         /**
          * @var User $admin 
@@ -92,12 +92,12 @@ class CashierTest extends TestCase
         $company = Company::factory()->create();
         $admin = User::factory()->create([
             'role' => 'admin',
-            'companies_id' => $company->id,
+            'company_id' => $company->id,
         ]);
 
         $cashiers = User::factory()->count(3)->create([
             'role' => 'cashier',
-            'companies_id' => $company->id,
+            'company_id' => $company->id,
         ]);
          /**
          * @var User $admin 

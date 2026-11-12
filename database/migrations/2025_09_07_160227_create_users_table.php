@@ -14,12 +14,12 @@ return new class extends Migration
             $table->string('email')->unique();
             $table->string('password');
             $table->enum('role', ['admin', 'cashier'])
-            ->default('cashier');
-            $table->foreignId('companies_id')
-            ->nullable()
-            ->constrained('companies')
-            ->cascadeOnUpdate()
-            ->nullOnDelete();
+                ->default('cashier');
+            $table->foreignId('company_id')
+                ->nullable()
+                ->constrained('companies')
+                ->cascadeOnUpdate()
+                ->nullOnDelete();
             $table->timestamps();
         });
     }

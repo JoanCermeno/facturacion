@@ -20,7 +20,7 @@ class CurrencyResource extends JsonResource
             'symbol' => $this->symbol,
             'exchange_rate' => $this->exchange_rate,
             'is_base' => $this->is_base,
-            'companies_id' => $this->companies_id,  
+            'company_id' => $this->company_id,  
             
         ];    
     }

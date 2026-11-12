@@ -63,12 +63,12 @@ class Product extends Model
 	protected static function booted()
 	{
 		static::creating(function ($product) {
-			$company = \App\Models\Company::find($product->companies_id);
+			$company = \App\Models\Company::find($product->company_id);
 
 
 			if ($company && $company->auto_code_products && empty($product->code)) {
 				$prefix = $company->product_code_prefix ?? 'PRD-';
-				$lastId = self::where('companies_id', $company->id)->max('id') + 1;
+				$lastId = self::where('company_id', $company->id)->max('id') + 1;
 				$product->code = $prefix . str_pad($lastId, 4, '0', STR_PAD_LEFT);
 			}
 		});

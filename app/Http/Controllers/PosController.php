@@ -16,8 +16,8 @@ class PosController extends Controller
         $user = $request->user();
 
         // 🚀 SEGURIDAD Y LIMPIEZA
-        $query = Product::select('id', 'name', 'code', 'base_unit', 'stock', 'is_decimal', 'currency_id', 'companies_id')
-            ->where('companies_id', $user->companies_id)
+        $query = Product::select('id', 'name', 'code', 'base_unit', 'stock', 'is_decimal', 'currency_id', 'company_id')
+            ->where('company_id', $user->company_id)
             ->whereHas('units.prices')
             ->with([
                 'units' => function ($q) {
@@ -56,7 +56,7 @@ class PosController extends Controller
     public function priceTypes(Request $request)
     {
         $user = $request->user();
-        $types = PriceType::where('companies_id', $user->companies_id)
+        $types = PriceType::where('company_id', $user->company_id)
             ->orderBy('id')
             ->get(['id', 'name', 'slug']);
         return response()->json($types);

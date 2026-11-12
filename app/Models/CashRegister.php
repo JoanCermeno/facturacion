@@ -13,7 +13,7 @@ class CashRegister extends Model
 
     protected $fillable = [
         'user_id',
-        'companies_id',
+        'company_id',
         'status',
         'opened_at',
         'closed_at',
@@ -35,7 +35,7 @@ class CashRegister extends Model
 
     public function company()
     {
-        return $this->belongsTo(Company::class, 'companies_id');
+        return $this->belongsTo(Company::class, 'company_id');
     }
 
     public function details()

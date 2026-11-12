@@ -17,7 +17,7 @@ class ProductController extends Controller
     {
         $user = $request->user();
 
-        if (!$user->companies_id) {
+        if (!$user->company_id) {
             return response()->json(['message' => 'No tienes empresa asociada.'], 403);
         }
 
@@ -25,7 +25,7 @@ class ProductController extends Controller
         $search = $request->input('search'); // puede ser nombre o código
         $perPage = $request->input('per_page', 15);
 
-        $query = Product::where('companies_id', $user->companies_id)
+        $query = Product::where('company_id', $user->company_id)
             ->with(['department:id,description,type', 'currency:id,symbol,exchange_rate,conversion_type', 'units.prices.priceType']);
 
         // 🔍 Aplicar filtro si viene texto de búsqueda
@@ -38,7 +38,7 @@ class ProductController extends Controller
 
         // 📦 Filtro de stock máximo — usado por el Dashboard para productos críticos.
         //    Ejemplo: GET /api/products?stock_lte=5&per_page=50
-        //    El índice compuesto (companies_id, stock) en la migración de dashboard
+        //    El índice compuesto (company_id, stock) en la migración de dashboard
         //    hace que esta query sea muy eficiente incluso con catálogos grandes.
         $stockLte = $request->input('stock_lte');
         if ($stockLte !== null && is_numeric($stockLte)) {
@@ -81,7 +81,7 @@ class ProductController extends Controller
         }
 
         $validated = $request->validate($rules);
-        $validated['companies_id'] = $user->companies_id;
+        $validated['company_id'] = $user->company_id;
 
         return DB::transaction(function () use ($validated, $user) {
             // 1. Crear el Producto

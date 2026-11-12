@@ -9,10 +9,11 @@ return new class extends Migration {
     {
         Schema::create('products', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('companies_id')->constrained()->onDelete('restrict');
+            $table->unsignedBigInteger('company_id');
+            $table->foreign('company_id')->references('id')->on('companies')->onDelete('restrict');
             $table->foreignId('department_id')->constrained()->onDelete('restrict');
             $table->string('code');
-            $table->unique(['companies_id', 'code']); // Unicidad por empresa
+            $table->unique(['company_id', 'code']); // Unicidad por empresa
             $table->string('name');
             $table->string('reference')->nullable();
             $table->text('description')->nullable();

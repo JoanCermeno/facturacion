@@ -13,11 +13,11 @@ test('un admin puede listar los departamentos de su empresa', function () {
 
     $admin = User::factory()->create([
         'role' => 'admin',
-        'companies_id' => $company->id,
+        'company_id' => $company->id,
     ]);
 
     Department::factory()->create([
-        'companies_id' => $company->id,
+        'company_id' => $company->id,
         'code' => 'DEP-001',
         'description' => 'Viveres',
         'type' => 'unit',
@@ -30,7 +30,7 @@ test('un admin puede listar los departamentos de su empresa', function () {
             'code' => 'DEP-001',
             'description' => 'Viveres',
             'type' => 'unit',
-            'companies_id' => $company->id,
+            'company_id' => $company->id,
         ]);
 });
 
@@ -40,7 +40,7 @@ test('un admin puede crear un departamento', function () {
 
     $admin = User::factory()->create([
         'role' => 'admin',
-        'companies_id' => $company->id,
+        'company_id' => $company->id,
     ]);
 
     $data = [
@@ -58,13 +58,13 @@ test('un admin puede crear un departamento', function () {
                 'code' => 'DEP-002',
                 'description' => 'Ferretería',
                 'type' => 'unit',
-                'companies_id' => $company->id,
+                'company_id' => $company->id,
             ]
         ]);
 
     $this->assertDatabaseHas('departments', [
         'code' => 'DEP-002',
-        'companies_id' => $company->id,
+        'company_id' => $company->id,
     ]);
 });
 
@@ -74,11 +74,11 @@ test('un admin puede actualizar un departamento', function () {
 
     $admin = User::factory()->create([
         'role' => 'admin',
-        'companies_id' => $company->id,
+        'company_id' => $company->id,
     ]);
 
     $department = Department::factory()->create([
-        'companies_id' => $company->id,
+        'company_id' => $company->id,
         'code' => 'DEP-003',
         'description' => 'Bebidas',
         'type' => 'unit',
@@ -105,11 +105,11 @@ test('un admin puede eliminar un departamento', function () {
 
     $admin = User::factory()->create([
         'role' => 'admin',
-        'companies_id' => $company->id,
+        'company_id' => $company->id,
     ]);
 
     $department = Department::factory()->create([
-        'companies_id' => $company->id,
+        'company_id' => $company->id,
         'code' => 'DEP-004',
         'description' => 'Aseo Personal',
         'type' => 'unit',
@@ -130,7 +130,7 @@ test('un admin puede eliminar un departamento', function () {
 // 📒 Validación: no puede crear sin empresa asociada
 test('no se puede crear un departamento sin empresa asociada', function () {
     $userSinEmpresa = User::factory()->create([
-        'companies_id' => null,
+        'company_id' => null,
     ]);
 
     $response = $this->actingAs($userSinEmpresa)->postJson('/api/departments', [

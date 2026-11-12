@@ -13,7 +13,7 @@ class Department extends Model
     protected $table = 'departments';
 
     protected $fillable = [
-        'companies_id',
+        'company_id',
         'code',
         'description',
         'type'
@@ -22,11 +22,11 @@ class Department extends Model
     protected static function booted()
     {
         static::creating(function ($department) {
-            $company = \App\Models\Company::find($department->companies_id);
+            $company = \App\Models\Company::find($department->company_id);
 
             if ($company && $company->auto_code_departments && empty($department->code)) {
                 $prefix = $company->department_code_prefix ?? 'DPT-';
-                $lastId = self::where('companies_id', $company->companies_id)->max('id') + 1;
+                $lastId = self::where('company_id', $company->company_id)->max('id') + 1;
                 $department->code = $prefix . str_pad($lastId, 4, '0', STR_PAD_LEFT);
             }
         });

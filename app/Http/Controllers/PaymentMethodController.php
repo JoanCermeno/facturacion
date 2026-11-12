@@ -77,7 +77,7 @@ class PaymentMethodController extends Controller
         ]);
 
         if (isset($validated['code'])) {
-            $exists = PaymentMethod::where('companies_id', $companyId)
+            $exists = PaymentMethod::where('company_id', $companyId)
                 ->where('code', $validated['code'])
                 ->where('id', '!=', $paymentMethod->id)
                 ->exists();
@@ -96,9 +96,9 @@ class PaymentMethodController extends Controller
     {
         /** @var \App\Models\User $user */
         $user = auth()->user();
-        $companyId = $user->companies_id;
+        $companyId = $user->company_id;
 
-        $paymentMethod = PaymentMethod::where('companies_id', $companyId)
+        $paymentMethod = PaymentMethod::where('company_id', $companyId)
             ->findOrFail($id);
 
         $paymentMethod->delete();

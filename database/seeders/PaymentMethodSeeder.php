@@ -16,10 +16,10 @@ class PaymentMethodSeeder extends Seeder
         $vef = Currency::where('name', 'Bolívar Venezolano')->first();
 
         PaymentMethod::insert([
-            ['companies_id' => $company->id, 'code' => 'EFECTIVO_USD', 'description' => 'Efectivo Dólares', 'currency_id' => $usd->id, 'status' => 'activo'],
-            ['companies_id' => $company->id, 'code' => 'EFECTIVO_VEF', 'description' => 'Efectivo Bolívares', 'currency_id' => $vef->id, 'status' => 'activo'],
-            ['companies_id' => $company->id, 'code' => 'ZELLE', 'description' => 'Pago por Zelle', 'currency_id' => $usd->id, 'status' => 'activo'],
-            ['companies_id' => $company->id, 'code' => 'PAGOMOVIL', 'description' => 'Pago Móvil', 'currency_id' => $vef->id, 'status' => 'activo'],
+            ['company_id' => $company->id, 'code' => 'EFECTIVO_USD', 'description' => 'Efectivo Dólares', 'currency_id' => $usd->id, 'status' => 'activo'],
+            ['company_id' => $company->id, 'code' => 'EFECTIVO_VEF', 'description' => 'Efectivo Bolívares', 'currency_id' => $vef->id, 'status' => 'activo'],
+            ['company_id' => $company->id, 'code' => 'ZELLE', 'description' => 'Pago por Zelle', 'currency_id' => $usd->id, 'status' => 'activo'],
+            ['company_id' => $company->id, 'code' => 'PAGOMOVIL', 'description' => 'Pago Móvil', 'currency_id' => $vef->id, 'status' => 'activo'],
         ]);
     }
 }

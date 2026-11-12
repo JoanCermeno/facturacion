@@ -15,12 +15,12 @@ uses(RefreshDatabase::class);
 
 beforeEach(function () {
     $this->company = Company::factory()->create();
-    $this->user = User::factory()->create(['companies_id' => $this->company->id]);
-    $this->department = Department::factory()->create(['companies_id' => $this->company->id]);
+    $this->user = User::factory()->create(['company_id' => $this->company->id]);
+    $this->department = Department::factory()->create(['company_id' => $this->company->id]);
     $this->currency = Currency::factory()->create();
 
     $this->product = Product::factory()->create([
-        'companies_id' => $this->company->id,
+        'company_id' => $this->company->id,
         'department_id' => $this->department->id,
         'currency_id' => $this->currency->id,
         'cost' => 10, // El costo base es 10
@@ -28,8 +28,8 @@ beforeEach(function () {
     ]);
 
     // 🛠️ CAMBIO CLAVE: Creamos los tipos de precio atados a la empresa para el Multitenant
-    $this->priceType1 = PriceType::create(['companies_id' => $this->company->id, 'name' => 'Contado', 'slug' => 'contado']);
-    $this->priceType2 = PriceType::create(['companies_id' => $this->company->id, 'name' => 'Mayor', 'slug' => 'mayor']);
+    $this->priceType1 = PriceType::create(['company_id' => $this->company->id, 'name' => 'Contado', 'slug' => 'contado']);
+    $this->priceType2 = PriceType::create(['company_id' => $this->company->id, 'name' => 'Mayor', 'slug' => 'mayor']);
 });
 
 test('can list product units', function () {

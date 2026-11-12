@@ -15,7 +15,7 @@ class CustomerSeeder extends Seeder
 
         foreach ($companies as $company) {
             Customer::firstOrCreate([
-                'companies_id' => $company->id,
+                'company_id' => $company->id,
                 'name' => 'Cliente casual',
             ], [
                 'id_card' => null,

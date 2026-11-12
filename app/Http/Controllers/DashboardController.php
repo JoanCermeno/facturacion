@@ -22,7 +22,7 @@ use Illuminate\Support\Facades\DB;
  *   - Este controlador devuelve SIEMPRE los montos en USD sin conversión.
  *
  * SEGURIDAD MULTI-EMPRESA:
- *   - Todas las queries están acotadas a `companies_id` del usuario autenticado.
+ *   - Todas las queries están acotadas a `company_id` del usuario autenticado.
  *   - No hay posibilidad de fuga de datos entre empresas.
  */
 class DashboardController extends Controller

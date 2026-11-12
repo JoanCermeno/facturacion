@@ -25,15 +25,16 @@ class DatabaseSeeder extends Seeder
         // companias seeder
         $this->call(CompanySeeder::class);
 
-        User::factory()->create([
+        User::firstOrCreate(
+        ['email' => 'user@user.com'],
+        [
             'name' => 'Usuario de ejemplo',
-            'email' => 'user@user.com',
             'password' => Hash::make('password'),
             'role' => 'admin',
-            'companies_id' => 1,
+            'company_id' => 1,
             'is_superadmin' => 1,
-        ]);
-
+        ]
+    );
         // Monedas de la empresa seeder
         $this->call(CurrencySeeder::class);
         // tipos de precios seeder

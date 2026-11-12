@@ -10,10 +10,8 @@ return new class extends Migration
     {
         Schema::create('customers', function (Blueprint $table) {
             $table->id();
-              $table->foreignId('companies_id')
-          ->constrained('companies')
-          ->cascadeOnUpdate()
-          ->cascadeOnDelete();
+              $table->unsignedBigInteger('company_id');
+              $table->foreign('company_id')->references('id')->on('companies')->cascadeOnUpdate()->cascadeOnDelete();
             $table->string('id_card')->nullable(); // Cédula o identificación
             $table->string('name');
             $table->string('email')->nullable();

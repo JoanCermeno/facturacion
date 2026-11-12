@@ -13,7 +13,7 @@ test('un admin puede crear un seller', function () {
     // Crear usuario admin y asociarlo a la empresa
     $admin = User::factory()->create([
         'role' => 'admin',
-        'companies_id' => $company->id,
+        'company_id' => $company->id,
     ]);
 
     // Hacer la petición autenticada para crear vendedor
@@ -32,7 +32,7 @@ test('un admin puede crear un seller', function () {
                  'seller' => [
                      'ci' => '12345678',
                      'name' => 'Pedro Pérez',
-                     'companies_id' => $company->id,
+                     'company_id' => $company->id,
                      'phone' => '0414-1234567',
                      'commission' => 7.5,
                      'commission_type' => 'utility',
@@ -41,6 +41,6 @@ test('un admin puede crear un seller', function () {
 
     $this->assertDatabaseHas('sellers', [
         'ci' => '12345678',
-        'companies_id' => $company->id,
+        'company_id' => $company->id,
     ]);
 });

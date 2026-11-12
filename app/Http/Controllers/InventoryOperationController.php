@@ -93,7 +93,7 @@ class InventoryOperationController extends Controller
 
                 foreach ($validated['items'] as $item) {
                     $product = Product::where('id', $item['product_id'])
-                        ->where('companies_id', $companyId) // Seguridad Multitenant
+                        ->where('company_id', $companyId) // Seguridad Multitenant
                         ->firstOrFail();
 
                     $quantity = $item['quantity']; // Ej: 5 (bultos)

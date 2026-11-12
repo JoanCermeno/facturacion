@@ -13,7 +13,7 @@ test('un admin puede ver su propia compania', function () {
 
     $admin = User::factory()->create([
         'role' => 'admin',
-        'companies_id' => $company->id,
+        'company_id' => $company->id,
     ]);
 
     $this->actingAs($admin)
@@ -29,7 +29,7 @@ test('un admin puede actualizar su propia compania', function () {
 
     $admin = User::factory()->create([
         'role' => 'admin',
-        'companies_id' => $company->id,
+        'company_id' => $company->id,
     ]);
 
     $this->actingAs($admin)

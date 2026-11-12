@@ -16,7 +16,7 @@ class PricingController extends Controller
     public function index(Request $request)
     {
         $user = $request->user();
-        $query = Product::where('companies_id', $user->companies_id)
+        $query = Product::where('company_id', $user->company_id)
             ->with(['units.prices.priceType', 'currency']);
 
         if ($request->has('search')) {
@@ -55,7 +55,7 @@ class PricingController extends Controller
                 
                 // Verificar que el producto pertenezca a la empresa del usuario
                 $product = $price->unit->product;
-                if ($product->companies_id !== $user->companies_id) {
+                if ($product->company_id !== $user->company_id) {
                     continue;
                 }
 
@@ -99,7 +99,7 @@ class PricingController extends Controller
         $user = $request->user();
         $query = PriceHistory::with(['productPrice.unit.product', 'productPrice.priceType', 'user'])
             ->whereHas('productPrice.unit.product', function($q) use ($user) {
-                $q->where('companies_id', $user->companies_id);
+                $q->where('company_id', $user->company_id);
             })
             ->orderBy('created_at', 'desc');
 

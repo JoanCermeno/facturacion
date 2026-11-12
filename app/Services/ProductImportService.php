@@ -9,16 +9,16 @@ use Illuminate\Support\Facades\DB;
 
 class ProductImportService
 {
-    public function importProducts(array $productsData, int $companies_id): array
+    public function importProducts(array $productsData, int $company_id): array
     {
         // Obtener la moneda base de la empresa
-        $baseCurrency = Currency::where('companies_id', $companies_id)->where('is_base', true)->first();
+        $baseCurrency = Currency::where('company_id', $company_id)->where('is_base', true)->first();
         if (!$baseCurrency) {
             throw new \Exception('No se encontró una moneda base para la empresa.');
         }
 
         // Obtener o crear el departamento por defecto
-        $department = Department::where('companies_id', $companies_id)
+        $department = Department::where('company_id', $company_id)
             ->where(function ($query) {
                 $query->where('description', 'Carga Masiva')
                       ->orWhere('description', 'General');
@@ -27,20 +27,20 @@ class ProductImportService
 
         if (!$department) {
             $department = Department::create([
-                'companies_id' => $companies_id,
+                'company_id' => $company_id,
                 'description' => 'Carga Masiva',
-                'code' => 'CARGA-MASIVA-' . $companies_id,
+                'code' => 'CARGA-MASIVA-' . $company_id,
             ]);
         }
 
         $created = 0;
         $errors = [];
 
-        DB::transaction(function () use ($productsData, $companies_id, $baseCurrency, $department, &$created, &$errors) {
+        DB::transaction(function () use ($productsData, $company_id, $baseCurrency, $department, &$created, &$errors) {
             foreach ($productsData as $index => $productData) {
                 try {
                     $data = [
-                        'companies_id' => $companies_id,
+                        'company_id' => $company_id,
                         'name' => $productData['name'],
                         'code' => $productData['code'] ?? null,
                         'reference' => $productData['reference'] ?? null,
@@ -55,7 +55,7 @@ class ProductImportService
 
                     // Verificar si el code ya existe para esta empresa
                     if ($data['code']) {
-                        $existingProduct = Product::where('companies_id', $companies_id)
+                        $existingProduct = Product::where('company_id', $company_id)
                             ->where('code', $data['code'])
                             ->first();
 

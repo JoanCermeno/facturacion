@@ -14,7 +14,7 @@ class CurrencySeeder extends Seeder
 
         Currency::insert([
             [
-                'companies_id' => $company->id,
+                'company_id' => $company->id,
                 'name' => 'Dólar Americano',
                 'symbol' => 'USD',
                 'exchange_rate' => 1,
@@ -23,7 +23,7 @@ class CurrencySeeder extends Seeder
                 'updated_at' => now(),
             ],
             [
-                'companies_id' => $company->id,
+                'company_id' => $company->id,
                 'name' => 'Bolívar Venezolano',
                 'symbol' => 'VES',
                 'exchange_rate' => 36.5,

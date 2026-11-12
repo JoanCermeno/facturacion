@@ -18,25 +18,25 @@ test('un cajero puede crear una venta que afecta el inventario', function () {
     ]);
 
     $user = User::factory()->create([
-        'companies_id' => $company->id,
+        'company_id' => $company->id,
         'role' => 'cashier',
     ]);
 
     $currencyBase = Currency::factory()->create([
-        'companies_id' => $company->id,
+        'company_id' => $company->id,
         'is_base' => true,
         'exchange_rate' => 1
     ]);
 
     $paymentMethod = PaymentMethod::factory()->create([
-        'companies_id' => $company->id,
+        'company_id' => $company->id,
         'currency_id' => $currencyBase->id,
     ]);
 
-    $department = Department::factory()->create(['companies_id' => $company->id]);
+    $department = Department::factory()->create(['company_id' => $company->id]);
 
     $product = Product::factory()->create([
-        'companies_id' => $company->id,
+        'company_id' => $company->id,
         'department_id' => $department->id,
         'currency_id' => $currencyBase->id,
         'stock' => 50,
@@ -45,7 +45,7 @@ test('un cajero puede crear una venta que afecta el inventario', function () {
 
     $register = CashRegister::create([
         'user_id' => $user->id,
-        'companies_id' => $company->id,
+        'company_id' => $company->id,
         'status' => 'open',
     ]);
 
@@ -94,7 +94,7 @@ test('un cajero puede crear una venta que afecta el inventario', function () {
 
 test('Listar ventas funciona con estructura de transformacion', function () {
     $company = Company::factory()->create();
-    $user = User::factory()->create(['companies_id' => $company->id]);
+    $user = User::factory()->create(['company_id' => $company->id]);
     
     $this->actingAs($user)
         ->getJson('/api/sales')

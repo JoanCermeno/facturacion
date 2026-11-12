@@ -13,7 +13,7 @@ class CustomerFactory extends Factory
     public function definition(): array
     {
         return [
-            'companies_id' => Company::factory(),
+            'company_id' => Company::factory(),
             'name' => $this->faker->name(),
             'id_card' => $this->faker->numerify('V########'),
             'phone' => $this->faker->phoneNumber(),
