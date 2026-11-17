@@ -18,6 +18,7 @@ class SalePayment extends Model
         'currency_id',
         'amount_in_base',
         'is_change',
+        'reference',
     ];
 
     protected $casts = [

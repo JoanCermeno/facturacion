@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Carbon\Carbon;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 
@@ -35,8 +36,10 @@ class Sale extends Model
 		'company_id' => 'int',
 		'invoice_id' => 'int',
 		'cash_register_id' => 'int',
+		'currency_id' => 'int',
 		'commission_percentage' => 'float',
 		'total' => 'float',
+		'due_date' => 'date',
 	];
 
 	protected $fillable = [
@@ -46,9 +49,12 @@ class Sale extends Model
 		'company_id',
 		'invoice_id',
 		'cash_register_id',
+		'currency_id',
 		'commission_percentage',
 		'total',
 		'status',
+		'payment_type',
+		'due_date',
 	];
 
 	// ─── Relaciones existentes ──────────────────────────
@@ -91,5 +97,53 @@ class Sale extends Model
 	public function payments()
 	{
 		return $this->hasMany(SalePayment::class);
+	}
+
+	public function creditPaymentApplications()
+	{
+		return $this->hasMany(CreditPaymentApplication::class);
+	}
+
+	// ─── Cobranzas (crédito) ────────────────────────────
+
+	/** Total abonado a la factura, en la moneda de la factura. */
+	protected function paidAmount(): Attribute
+	{
+		return Attribute::make(get: function () {
+			$sum = $this->relationLoaded('creditPaymentApplications')
+				? $this->creditPaymentApplications->sum('amount')
+				: $this->creditPaymentApplications()->sum('amount');
+
+			return round((float) $sum, 2);
+		});
+	}
+
+	/** Saldo pendiente de la factura. */
+	protected function balance(): Attribute
+	{
+		return Attribute::make(get: fn () => round((float) $this->total - $this->paid_amount, 2));
+	}
+
+	/**
+	 * Estado de cobranza calculado (S4): nunca se almacena.
+	 * pendiente | parcial | pagada | vencida — null para ventas de contado.
+	 */
+	protected function creditStatus(): Attribute
+	{
+		return Attribute::make(get: function () {
+			if ($this->payment_type !== 'credito') {
+				return null;
+			}
+
+			if ($this->balance <= 0) {
+				return 'pagada';
+			}
+
+			if ($this->due_date && $this->due_date->lt(now()->startOfDay())) {
+				return 'vencida';
+			}
+
+			return $this->paid_amount > 0 ? 'parcial' : 'pendiente';
+		});
 	}
 }

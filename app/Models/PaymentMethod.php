@@ -15,6 +15,11 @@ class PaymentMethod extends Model
         'description',
         'currency_id',
         'status',
+        'requires_reference',
+    ];
+
+    protected $casts = [
+        'requires_reference' => 'boolean',
     ];
 
     // 🔗 Relaciones
