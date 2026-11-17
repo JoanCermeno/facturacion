@@ -37,6 +37,7 @@ class Company extends Model
         'department_code_prefix',
         'logo_path',
         'profit_formula',
+        'status',
         'valid_until'   
     ];
 

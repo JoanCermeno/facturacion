@@ -22,6 +22,9 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
 
+        // Super admin del SaaS (Joan) — único con acceso al panel Filament
+        $this->call(SuperAdminSeeder::class);
+
         // companias seeder
         $this->call(CompanySeeder::class);
 
@@ -32,7 +35,6 @@ class DatabaseSeeder extends Seeder
             'password' => Hash::make('password'),
             'role' => 'admin',
             'company_id' => 1,
-            'is_superadmin' => 1,
         ]
     );
         // Monedas de la empresa seeder

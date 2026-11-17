@@ -18,7 +18,8 @@ class User extends Authenticatable implements FilamentUser
     protected $table = 'users';
 
     protected $casts = [
-        'company_id' => 'int'
+        'company_id' => 'int',
+        'is_superadmin' => 'bool',
     ];
 
     protected $fillable = [
@@ -38,12 +39,11 @@ class User extends Authenticatable implements FilamentUser
         return $this->belongsTo(Company::class);
     }
 
-    // AGREGA ESTA FUNCIÓN COMPLETA AL FINAL DE TU MODELO
+    // Solo el super admin (Joan) entra al panel de supervisión.
+    // is_superadmin se asigna únicamente por seeder (forceFill), nunca por API.
     public function canAccessPanel(Panel $panel): bool
     {
-        // Por ahora, dejemos que todos los que tengan cuenta entren.
-        // Más adelante puedes poner: return $this->isAdmin();
-        return true; 
+        return $this->is_superadmin === true;
     }
 
     // Helpers para checkear rol

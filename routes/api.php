@@ -31,8 +31,8 @@ Route::prefix('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth:sanctum');
 });
 
-// Rutas protegidas que requieren autenticación con Sanctum
-Route::middleware('auth:sanctum')->group(function () {
+// Rutas protegidas: Sanctum + empresa con suscripción al día (SaaS 402)
+Route::middleware(['auth:sanctum', 'company.active'])->group(function () {
 
     // Ruta para obtener los datos del usuario autenticado (tu propio perfil)
 

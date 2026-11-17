@@ -82,6 +82,7 @@ class CompanyResource extends Resource
         return [
             RelationManagers\UsersRelationManager::class,
             RelationManagers\SellersRelationManager::class,
+            RelationManagers\ProductsRelationManager::class,
         ];
     }
 
