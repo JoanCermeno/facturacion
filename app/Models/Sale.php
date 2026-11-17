@@ -105,19 +105,23 @@ class Sale extends Model
 	}
 
 	// ─── Cobranzas (crédito) ────────────────────────────
-
-	/** Total abonado a la factura, en la moneda de la factura. */
 	protected function paidAmount(): Attribute
-	{
-		return Attribute::make(get: function () {
-			$sum = $this->relationLoaded('creditPaymentApplications')
-				? $this->creditPaymentApplications->sum('amount')
-				: $this->creditPaymentApplications()->sum('amount');
+{
+    return Attribute::make(get: function () {
+        // Contado: pagada al instante (balance = 0)
+        if ($this->payment_type !== 'credito') {
+            return round((float) $this->total, 2);
+        }
 
-			return round((float) $sum, 2);
-		});
-	}
+        $sum = $this->relationLoaded('creditPaymentApplications')
+            ? $this->creditPaymentApplications->sum('amount')
+            : $this->creditPaymentApplications()->sum('amount');
 
+        return round((float) $sum, 2);
+    });
+}
+
+	
 	/** Saldo pendiente de la factura. */
 	protected function balance(): Attribute
 	{
@@ -128,22 +132,37 @@ class Sale extends Model
 	 * Estado de cobranza calculado (S4): nunca se almacena.
 	 * pendiente | parcial | pagada | vencida — null para ventas de contado.
 	 */
-	protected function creditStatus(): Attribute
-	{
-		return Attribute::make(get: function () {
-			if ($this->payment_type !== 'credito') {
-				return null;
-			}
+protected function creditStatus(): Attribute
+{
+    return Attribute::make(get: function () {
+        if ($this->payment_type !== 'credito') {
+            return null;
+        }
+        if ($this->balance <= 0) {
+            return 'pagada';
+        }
+        // Comparamos fechas (texto) en hora de Caracas
+        if ($this->due_date && $this->due_date->toDateString() < now('America/Caracas')->toDateString()) {
+            return 'vencida';
+        }
+        return $this->paid_amount > 0 ? 'parcial' : 'pendiente';
+    });
+}
 
-			if ($this->balance <= 0) {
-				return 'pagada';
-			}
+/** Filtra por el estado calculado (misma lógica que creditStatus). */
+public function scopeCreditStatus($query, string $status)
+{
+    $paid  = '(select coalesce(sum(a.amount), 0) from credit_payment_applications a where a.sale_id = sales.id)';
+    $today = now('America/Caracas')->toDateString();
 
-			if ($this->due_date && $this->due_date->lt(now()->startOfDay())) {
-				return 'vencida';
-			}
+    $query->where('sales.payment_type', 'credito');
 
-			return $this->paid_amount > 0 ? 'parcial' : 'pendiente';
-		});
-	}
+    return match ($status) {
+        'pagada'    => $query->whereRaw("(sales.total - $paid) <= 0"),
+        'vencida'   => $query->whereRaw("(sales.total - $paid) > 0")->where('sales.due_date', '<', $today),
+        'parcial'   => $query->whereRaw("(sales.total - $paid) > 0 and $paid > 0")->where('sales.due_date', '>=', $today),
+        'pendiente' => $query->whereRaw("$paid = 0")->where('sales.due_date', '>=', $today),
+    };
+}
+
 }
