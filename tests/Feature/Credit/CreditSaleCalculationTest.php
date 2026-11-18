@@ -36,7 +36,7 @@ function makeCreditSale(array $saleAttrs = []): Sale
         'invoice_id' => $invoice->id,
         'total' => 100.00,
         'payment_type' => 'credito',
-        'due_date' => now()->addDays(15)->toDateString(),
+        'due_date' => now('America/Caracas')->addDays(15)->toDateString(),
         'currency_id' => $currency->id,
     ], $saleAttrs));
 }
@@ -100,7 +100,7 @@ test('abonos que cubren el total dejan la factura pagada', function () {
 });
 
 test('una factura con saldo y due_date pasada esta vencida', function () {
-    $sale = makeCreditSale(['due_date' => now()->subDay()->toDateString()]);
+    $sale = makeCreditSale(['due_date' => now('America/Caracas')->subDay()->toDateString()]);
     applyCreditPayment($sale, 30.00);
 
     $sale->refresh();
@@ -109,7 +109,7 @@ test('una factura con saldo y due_date pasada esta vencida', function () {
 });
 
 test('una factura con saldo cuyo vencimiento es hoy no esta vencida', function () {
-    $sale = makeCreditSale(['due_date' => now()->toDateString()]);
+    $sale = makeCreditSale(['due_date' => now('America/Caracas')->toDateString()]);
 
     expect($sale->credit_status)->toBe('pendiente');
 });
