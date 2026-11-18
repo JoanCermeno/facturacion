@@ -22,6 +22,8 @@ use App\Http\Controllers\PricingController;
 use App\Http\Controllers\PosController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\CreditPaymentController;
+use App\Http\Controllers\CustomerAccountController;
+
 
 // Rutas de Autenticación
 Route::prefix('auth')->group(function () {
@@ -88,6 +90,7 @@ Route::middleware(['auth:sanctum', 'company.active'])->group(function () {
 
     // Rutas para la gestión de clientes
     Route::apiResource('customers', CustomerController::class);
+    Route::get('/customers/{id}/account', [CustomerAccountController::class, 'show']);
 
     // ──────────────────────────────────────────────────────
     // MÓDULO POS: Caja Registradora y Ventas
