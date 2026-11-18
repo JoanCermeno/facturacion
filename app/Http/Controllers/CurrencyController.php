@@ -8,9 +8,24 @@ use Illuminate\Support\Facades\DB;
 
 class CurrencyController extends Controller
 {
+    /** Id de la empresa del usuario autenticado (403 si no tiene empresa). */
+    private function companyId(): int
+    {
+        $companyId = auth()->user()->company_id;
+        abort_unless($companyId, 403, 'Tu usuario no pertenece a una empresa.');
+
+        return (int) $companyId;
+    }
+
+    /** Moneda de la empresa del usuario; 404 si no existe o es de otra empresa. */
+    private function findOwn($id): Currency
+    {
+        return Currency::where('company_id', $this->companyId())->findOrFail($id);
+    }
+
     public function updateExchangeRate(Request $request, $id)
     {
-        $currency = Currency::findOrFail($id);
+        $currency = $this->findOwn($id);
 
         $validated = $request->validate([
             'exchange_rate' => 'required|numeric|min:0.000001',
@@ -32,21 +47,27 @@ class CurrencyController extends Controller
         ]);
     }
 
-    public function setBaseCurrency(Request $request, $id) {
-        DB::transaction(function () use ($id) 
-        {
+    public function setBaseCurrency(Request $request, $id)
+    {
+        $companyId = $this->companyId();
 
-            // poner todas las monedas como no base
-            Currency::query()->update([
+        // 404 si la moneda no existe o es de otra empresa
+        $this->findOwn($id);
+
+        DB::transaction(function () use ($companyId, $id) {
+            // poner las monedas DE ESTA EMPRESA como no base
+            Currency::where('company_id', $companyId)->update([
                 'is_base' => false,
                 'exchange_rate' => 0,
             ]);
 
             // asignar nueva base
-            $currency = Currency::findOrFail($id);
-            $currency->is_base = true;
-            $currency->exchange_rate = 1;
-            $currency->save();
+            Currency::where('company_id', $companyId)
+                ->whereKey($id)
+                ->update([
+                    'is_base' => true,
+                    'exchange_rate' => 1,
+                ]);
         });
 
         return response()->json([
@@ -56,9 +77,7 @@ class CurrencyController extends Controller
 
     public function index()
     {
-        /** @var \App\Models\User $user */
-        $user = auth()->user();
-        $currencies = Currency::where('company_id', $user->company_id)->get();
+        $currencies = Currency::where('company_id', $this->companyId())->get();
 
         return response()->json(
             [
@@ -79,9 +98,7 @@ class CurrencyController extends Controller
             'conversion_type' => 'required|in:multiply,divide',
         ]);
 
-        /** @var \App\Models\User $user */
-        $user = auth()->user();
-        $validated['company_id'] = $user->company_id;
+        $validated['company_id'] = $this->companyId();
 
         $currency = Currency::create($validated);
 
@@ -96,7 +113,7 @@ class CurrencyController extends Controller
 
     public function show(Request $request, $id)
     {
-        $currency = Currency::findOrFail($id);
+        $currency = $this->findOwn($id);
 
         return response()->json(
             [
@@ -109,7 +126,8 @@ class CurrencyController extends Controller
 
     public function update(Request $request, $id)
     {
-        $currency = Currency::findOrFail($id);
+        $currency = $this->findOwn($id);
+        $companiesId = $this->companyId();
 
         $validated = $request->validate([
             'name' => 'sometimes|string|max:100',
@@ -119,10 +137,6 @@ class CurrencyController extends Controller
             'conversion_type' => 'required|in:multiply,divide',
 
         ]);
-
-        /** @var \App\Models\User $user */
-        $user = auth()->user();
-        $companiesId = $user->company_id;
 
         // ✅ Unicidad del símbolo dentro de la empresa
         if (isset($validated['symbol'])) {
@@ -181,9 +195,10 @@ class CurrencyController extends Controller
             'currency' => $currency,
         ]);
     }
+
     public function destroy($id)
     {
-        $currency = Currency::findOrFail($id);
+        $currency = $this->findOwn($id);
 
         if ($currency->is_base) {
             return response()->json(
@@ -200,11 +215,10 @@ class CurrencyController extends Controller
             'message' => 'Moneda eliminada correctamente 🗑️',
         ]);
     }
+
     public function conversionTable()
     {
-        /** @var \App\Models\User $user */
-        $user = auth()->user();
-        $companyId = $user->company_id;
+        $companyId = $this->companyId();
 
         // ✅ Obtener la moneda base
         $base = Currency::where('company_id', $companyId)
@@ -250,7 +264,4 @@ class CurrencyController extends Controller
             'conversions' => $result
         ]);
     }
-
- 
-
 }

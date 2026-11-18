@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\PaymentMethod;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class PaymentMethodController extends Controller
 {
@@ -20,15 +21,14 @@ class PaymentMethodController extends Controller
 
     public function store(Request $request)
     {
-        /** @var \App\Models\User $user */
-        $user = auth()->user();
-        $companyId = $user->company_id;
+        $companyId = $request->user()->company_id;
 
         $validated = $request->validate([
             'code' => 'required|string|max:50',
             'description' => 'required|string|max:255',
-            'currency_id' => 'required|exists:currencies,id',
+            'currency_id' => ['required', Rule::exists('currencies', 'id')->where('company_id', $companyId)],
             'status' => 'in:activo,inactivo',
+            'requires_reference' => 'sometimes|boolean',
         ]);
 
         // Verificar duplicados por empresa
@@ -43,15 +43,15 @@ class PaymentMethodController extends Controller
         $validated['company_id'] = $companyId;
 
         $paymentMethod = PaymentMethod::create($validated);
+        // refresh() trae los valores por defecto de la base (requires_reference = false)
+        $paymentMethod->refresh();
 
         return response()->json($paymentMethod->load('currency'), 201);
     }
 
-    public function show($id)
+    public function show(Request $request, $id)
     {
-        /** @var \App\Models\User $user */
-        $user = auth()->user();
-        $companyId = $user->company_id;
+        $companyId = $request->user()->company_id;
 
         $method = PaymentMethod::where('company_id', $companyId)
             ->with('currency')
@@ -62,9 +62,7 @@ class PaymentMethodController extends Controller
 
     public function update(Request $request, $id)
     {
-        /** @var \App\Models\User $user */
-        $user = auth()->user();
-        $companyId = $user->company_id;
+        $companyId = $request->user()->company_id;
 
         $paymentMethod = PaymentMethod::where('company_id', $companyId)
             ->findOrFail($id);
@@ -72,8 +70,9 @@ class PaymentMethodController extends Controller
         $validated = $request->validate([
             'code' => 'sometimes|required|string|max:50',
             'description' => 'sometimes|required|string|max:255',
-            'currency_id' => 'sometimes|required|exists:currencies,id',
+            'currency_id' => ['sometimes', 'required', Rule::exists('currencies', 'id')->where('company_id', $companyId)],
             'status' => 'sometimes|in:activo,inactivo',
+            'requires_reference' => 'sometimes|boolean',
         ]);
 
         if (isset($validated['code'])) {
@@ -92,11 +91,9 @@ class PaymentMethodController extends Controller
         return response()->json($paymentMethod->load('currency'));
     }
 
-    public function destroy($id)
+    public function destroy(Request $request, $id)
     {
-        /** @var \App\Models\User $user */
-        $user = auth()->user();
-        $companyId = $user->company_id;
+        $companyId = $request->user()->company_id;
 
         $paymentMethod = PaymentMethod::where('company_id', $companyId)
             ->findOrFail($id);

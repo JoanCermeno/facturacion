@@ -1,0 +1,24 @@
+[90m= [39m[34;4mIlluminate\Database\Eloquent\Collection[39;24m {#2531
+    [34mall[39m: [
+      [34;4mApp\Models\PaymentMethod[39;24m {#9531
+        [34mid[39m: [35m1[39m,
+        [34mdescription[39m: [32m"[39m[32mEfectivo Dólares[39m[32m"[39m,
+        [34mrequires_reference[39m: [35m1[39m,
+      },
+      [34;4mApp\Models\PaymentMethod[39;24m {#9530
+        [34mid[39m: [35m2[39m,
+        [34mdescription[39m: [32m"[39m[32mEfectivo Bolívares[39m[32m"[39m,
+        [34mrequires_reference[39m: [35m1[39m,
+      },
+      [34;4mApp\Models\PaymentMethod[39;24m {#9529
+        [34mid[39m: [35m4[39m,
+        [34mdescription[39m: [32m"[39m[32mPago Móvil[39m[32m"[39m,
+        [34mrequires_reference[39m: [35m0[39m,
+      },
+      [34;4mApp\Models\PaymentMethod[39;24m {#9528
+        [34mid[39m: [35m5[39m,
+        [34mdescription[39m: [32m"[39m[32mASKDSLAD[39m[32m"[39m,
+        [34mrequires_reference[39m: [35m0[39m,
+      },
+    ],
+  }
