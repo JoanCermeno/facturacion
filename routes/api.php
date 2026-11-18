@@ -21,7 +21,7 @@ use App\Http\Controllers\SaleController;
 use App\Http\Controllers\PricingController;
 use App\Http\Controllers\PosController;
 use App\Http\Controllers\DashboardController;
-
+use App\Http\Controllers\CreditPaymentController;
 
 // Rutas de Autenticación
 Route::prefix('auth')->group(function () {
@@ -121,6 +121,9 @@ Route::middleware(['auth:sanctum', 'company.active'])->group(function () {
     Route::put('/pricing/update', [PricingController::class, 'update']);
     Route::get('/pricing/history', [PricingController::class, 'history']);
 
+    // Cobranzas: abonos a cuentas por cobrar
+    Route::get('/credit-payments', [CreditPaymentController::class, 'index']);
+    Route::post('/credit-payments', [CreditPaymentController::class, 'store']);
 
 
 
