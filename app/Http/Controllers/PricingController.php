@@ -7,6 +7,7 @@ use App\Models\ProductPrice;
 use App\Models\PriceHistory;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
 
 class PricingController extends Controller
 {
@@ -37,59 +38,69 @@ class PricingController extends Controller
     /**
      * Actualizar precios de forma masiva para un producto o múltiples.
      */
-    public function update(Request $request)
-    {
-        $user = $request->user();
-        $request->validate([
-            'prices' => 'required|array',
-            'prices.*.id' => 'required|exists:product_prices,id',
-            'prices.*.price_usd' => 'required|numeric|min:0',
-            'prices.*.profit_percentage' => 'nullable|numeric',
+public function update(Request $request)
+{
+    $user = $request->user();
+
+    $request->validate([
+        'prices' => 'required|array|min:1',
+        'prices.*.id' => 'required|integer|distinct',
+        'prices.*.price_usd' => 'required|numeric|min:0',
+        'prices.*.profit_percentage' => 'nullable|numeric',
+        'change_reason' => 'nullable|string|max:255',
+    ]);
+
+    // Solo precios de productos de MI empresa
+    $ids = collect($request->prices)->pluck('id');
+
+    $ownPrices = ProductPrice::whereIn('id', $ids)
+        ->whereHas('unit.product', fn ($q) => $q->where('company_id', $user->company_id))
+        ->get()
+        ->keyBy('id');
+
+    if ($ownPrices->count() !== $ids->count()) {
+        throw ValidationException::withMessages([
+            'prices' => 'Uno o más precios no existen o no pertenecen a tu empresa.',
         ]);
-
-        return DB::transaction(function () use ($request, $user) {
-            $updatedPrices = [];
-
-            foreach ($request->prices as $priceData) {
-                $price = ProductPrice::findOrFail($priceData['id']);
-                
-                // Verificar que el producto pertenezca a la empresa del usuario
-                $product = $price->unit->product;
-                if ($product->company_id !== $user->company_id) {
-                    continue;
-                }
-
-                $oldPrice = $price->price_usd;
-                $oldProfit = $price->profit_percentage;
-
-                // Solo registrar si hubo cambios
-                if ($oldPrice != $priceData['price_usd'] || $oldProfit != ($priceData['profit_percentage'] ?? $oldProfit)) {
-                    
-                    $price->update([
-                        'price_usd' => $priceData['price_usd'],
-                        'profit_percentage' => $priceData['profit_percentage'] ?? $price->profit_percentage,
-                    ]);
-
-                    PriceHistory::create([
-                        'product_price_id' => $price->id,
-                        'user_id' => $user->id,
-                        'old_price' => $oldPrice,
-                        'new_price' => $price->price_usd,
-                        'old_profit_percentage' => $oldProfit,
-                        'new_profit_percentage' => $price->profit_percentage,
-                        'change_reason' => $request->change_reason ?? 'Actualización manual',
-                    ]);
-
-                    $updatedPrices[] = $price->load('priceType', 'unit');
-                }
-            }
-
-            return response()->json([
-                'message' => 'Precios actualizados correctamente ✅',
-                'updated_prices' => $updatedPrices
-            ]);
-        });
     }
+
+    return DB::transaction(function () use ($request, $user, $ownPrices) {
+        $updatedPrices = [];
+
+        foreach ($request->prices as $priceData) {
+            $price = $ownPrices[$priceData['id']];
+
+            $oldPrice = $price->price_usd;
+            $oldProfit = $price->profit_percentage;
+
+            // Solo registrar si hubo cambios
+            if ($oldPrice != $priceData['price_usd'] || $oldProfit != ($priceData['profit_percentage'] ?? $oldProfit)) {
+
+                $price->update([
+                    'price_usd' => $priceData['price_usd'],
+                    'profit_percentage' => $priceData['profit_percentage'] ?? $price->profit_percentage,
+                ]);
+
+                PriceHistory::create([
+                    'product_price_id' => $price->id,
+                    'user_id' => $user->id,
+                    'old_price' => $oldPrice,
+                    'new_price' => $price->price_usd,
+                    'old_profit_percentage' => $oldProfit,
+                    'new_profit_percentage' => $price->profit_percentage,
+                    'change_reason' => $request->change_reason ?? 'Actualización manual',
+                ]);
+
+                $updatedPrices[] = $price->load('priceType', 'unit');
+            }
+        }
+
+        return response()->json([
+            'message' => 'Precios actualizados correctamente ✅',
+            'updated_prices' => $updatedPrices
+        ]);
+    });
+}
 
     /**
      * Obtener historial de precios.

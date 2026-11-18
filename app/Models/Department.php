@@ -26,7 +26,7 @@ class Department extends Model
 
             if ($company && $company->auto_code_departments && empty($department->code)) {
                 $prefix = $company->department_code_prefix ?? 'DPT-';
-                $lastId = self::where('company_id', $company->company_id)->max('id') + 1;
+                $lastId = self::where('company_id', $company->id)->max('id') + 1;
                 $department->code = $prefix . str_pad($lastId, 4, '0', STR_PAD_LEFT);
             }
         });
