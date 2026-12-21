@@ -12,9 +12,12 @@ return new class extends Migration {
             $table->id();
             $table->unsignedBigInteger('company_id');
             $table->foreign('company_id')->references('id')->on('companies')->onDelete('cascade');
-            $table->string('name')->unique();
-            $table->string('slug')->unique();
+            $table->string('name');
+            $table->string('slug');
             $table->timestamps();
+
+            $table->unique(['company_id', 'name']);
+            $table->unique(['company_id', 'slug']);
         });
     }
 

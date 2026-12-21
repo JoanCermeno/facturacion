@@ -19,8 +19,8 @@ class CurrencySeeder extends Seeder
                 'symbol' => 'USD',
                 'exchange_rate' => 1,
                 'is_base' => true,
-                'created_at' => now(),
-                'updated_at' => now(),
+                'created_at' => now('America/Caracas'),
+                'updated_at' => now('America/Caracas'),
             ],
             [
                 'company_id' => $company->id,
@@ -28,8 +28,8 @@ class CurrencySeeder extends Seeder
                 'symbol' => 'VES',
                 'exchange_rate' => 36.5,
                 'is_base' => false,
-                'created_at' => now(),
-                'updated_at' => now(),
+                'created_at' => now('America/Caracas'),
+                'updated_at' => now('America/Caracas'),
             ],
         ]);
     }

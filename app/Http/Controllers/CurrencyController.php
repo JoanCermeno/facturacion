@@ -13,7 +13,7 @@ class CurrencyController extends Controller
     {
         $companyId = auth()->user()->company_id;
         abort_unless($companyId, 403, 'Tu usuario no pertenece a una empresa.');
-
+        
         return (int) $companyId;
     }
 
