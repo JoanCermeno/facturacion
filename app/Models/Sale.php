@@ -40,6 +40,8 @@ class Sale extends Model
 		'commission_percentage' => 'float',
 		'total' => 'float',
 		'due_date' => 'date',
+		'exchange_rates_snapshot' => 'array',
+		'change_amount' => 'decimal:2',
 	];
 
 	protected $fillable = [
@@ -55,6 +57,9 @@ class Sale extends Model
 		'status',
 		'payment_type',
 		'due_date',
+		'exchange_rates_snapshot',
+		'change_currency_id',
+		'change_amount',
 	];
 
 	// ─── Relaciones existentes ──────────────────────────
@@ -103,6 +108,12 @@ class Sale extends Model
 	{
 		return $this->hasMany(CreditPaymentApplication::class);
 	}
+	public function changeCurrency()
+	{
+		return $this->belongsTo(Currency::class, 'change_currency_id');
+	}
+
+
 
 	// ─── Cobranzas (crédito) ────────────────────────────
 	protected function paidAmount(): Attribute
